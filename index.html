@@ -204,6 +204,57 @@ footer .wrap{display:flex;justify-content:space-between;padding-top:28px;padding
         <p>「誰の、どんな困りごとを、どう減らすか」から考えて作りました。</p>
       </div>
       <div>
+        <article class="work" aria-labelledby="w6">
+          <div class="work-head">
+            <h3 id="w6">Tour Guide Support</h3>
+            <p class="kind">徒歩ツアーのガイド向けの音声サポートアプリ / 開発中(ルートとネタ帳の登録まで)</p>
+          </div>
+          <div class="shots" data-shots="tgsShots"></div>
+          <p class="shots-note">画面の見本データは架空のものです。画像をクリックすると拡大して開きます</p>
+          <p class="problem">歩いて案内する観光ガイドは、道順・時間配分・話す内容を頭に入れたうえで、お客さんと向き合って話し続けます。新人や、慣れないエリアを担当するガイドほど、地図やメモを見る回数が増え、案内が途切れがちです。ガイド本人のイヤホンに、次の曲がり角、予定とのずれ、その場で話す要点を短い音声で届け、画面を見ずに案内できるようにするアプリを作っています。いまは、ルートと地点ごとのネタ帳を日本語・英語・韓国語で登録し、電波のない場所でも使えるよう端末に保存するところまでできています。</p>
+          <ul class="tags"><li>TypeScript</li><li>React</li><li>Vite</li><li>PWA</li><li>IndexedDB</li><li>Service Worker</li><li>Geolocation API</li><li>Vitest</li><li>Playwright</li></ul>
+          <div class="links">
+            <a class="btn primary" data-href="tgsDemo" target="_blank" rel="noopener">デモを開く</a>
+            <a class="btn" data-href="tgsRepo" target="_blank" rel="noopener">GitHubで見る</a>
+          </div>
+          <p class="note">デモには見本のルートが入っています。入力した内容はお使いのブラウザの中だけに保存され、ほかの人からは見えません。スマホで開くと、地点の「今いる場所で登録」も試せます。音声での案内は開発中です。</p>
+          <details class="more">
+            <summary><span class="open-txt">機能と設計の詳細を見る</span><span class="close-txt">詳細を閉じる</span></summary>
+            <div class="more-body">
+              <div>
+                <h4>できること(現時点)</h4>
+                <ul>
+                  <li>ルートの登録。地点と、曲がり角などの道順の通知点を、歩く順に1本に並べて入れ替えられる</li>
+                  <li>地点の位置は「今いる場所で登録」で取る。誤差が十分小さくなるまで測り、いちばん良い値を使う。座標や地図のURLの貼り付けでも入れられる</li>
+                  <li>地点ごとのネタ帳。耳で聞く短い要点と、画面で見る詳細メモを言語ごとに持つ。要点が目安の字数を超えると知らせる</li>
+                  <li>案内に使う言語で回るのに足りないもの(位置・名前・要点の抜け)の一覧</li>
+                  <li>画面の言語(日本語・英語・韓国語)と、案内の言語を別々に選べる</li>
+                  <li>入力しながら自動で保存し、電波がなくても起動・登録できる。バックアップの書き出しと読み込み</li>
+                  <li>日の入りで暗い表示、日の出で明るい表示に自動で切り替わる</li>
+                </ul>
+              </div>
+              <div>
+                <h4>設計で工夫したこと</h4>
+                <ul>
+                  <li>データの型、保存、登録の抜けの確認を画面から切り離し、位置情報と保存は差し替え口(インターフェース)を通して呼ぶようにした。画面を消したまま使う必要が出たら、同じ共通部分のままスマホアプリ(React Native)に移せる</li>
+                  <li>保存は1件ずつ順に行い、名前の自動保存と位置の登録が同時に走っても、互いの変更を消さないようにした</li>
+                  <li>地点名と要点を言語ごとに持ち、画面の言語と読み上げの言語を分けた。外国人のお客さんを案内するガイドが、日本語の画面のまま英語や韓国語で案内を聞ける</li>
+                  <li>日の出・日の入りは通信せずに端末内で計算する。国立天文台の暦と1分以内で一致することを、テストで確かめた</li>
+                  <li>単体テスト27件と、本物のブラウザで登録から再読み込み、圏外での起動、時計を進めたときの明暗の切り替えまでを操作する画面テスト24項目で確かめた</li>
+                </ul>
+              </div>
+              <div>
+                <h4>今後の予定</h4>
+                <ul>
+                  <li>地点や曲がり角に近づいたら、合図音と短い読み上げでイヤホンに知らせる。イヤホンのボタンで「次の要点」「繰り返す」「止める」</li>
+                  <li>予定とのずれ(「5分遅れ」など)の通知と、地点ごとの到着時刻・滞在時間の記録</li>
+                  <li>現役のガイドに使ってもらい、会社向けの機能(ルートとネタの配布など)を作るか判断する</li>
+                </ul>
+              </div>
+            </div>
+          </details>
+        </article>
+
         <article class="work" aria-labelledby="w5">
           <div class="work-head">
             <h3 id="w5">業務棚卸し</h3>
@@ -507,6 +558,13 @@ footer .wrap{display:flex;justify-content:space-between;padding-top:28px;padding
             <p>顧客と一緒に業務を棚卸しし、自動化の候補を選ぶためのコンサルタント向けツールを、AWSのサーバーレス構成で開発しています。面談メモの生成AI(Amazon Bedrock)での読み取りから、自動化の優先順位、効果試算、提案書のPDF出力まで、MVPの機能が一通り動いています。</p>
           </div>
         </div>
+        <div class="item now">
+          <span class="when">2026年12月〜</span>
+          <div>
+            <h3>Tour Guide Support</h3>
+            <p>徒歩ツアーのガイドの耳に、道順・時間配分・話す内容を届けるアプリを、PWAで開発しています。ルートと地点ごとのネタ帳を3言語で登録し、電波がなくても使えるよう端末に保存するところまで動いています。</p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -569,6 +627,8 @@ const CONFIG = {
   tourRepo: "https://github.com/kyosukelee/tour-ops",
   gyomuRepo: "https://github.com/kyosukelee/as-is-analysis",
   gyomuDemo: "demo/as-is-analysis/",
+  tgsRepo: "https://github.com/kyosukelee/tour_guide_support",
+  tgsDemo: "demo/tour-guide-support/",
   // 観光手配案件管理のデモ用アカウント(ログイン画面にも出ている、誰でも使える架空のアカウント)
   tourUsers: [["管理者", "admin@tour-ops.example"], ["手配担当", "staff1@tour-ops.example"], ["パスワード", "tour-ops-demo"]],
   demoAccountNote: "管理画面の閲覧専用デモアカウントは、ご希望の方にお知らせします。",
@@ -592,6 +652,12 @@ const CONFIG = {
     { src: "images/sme-workflow-settings.jpg", label: "承認ルートの設定" },
     { src: "images/sme-logs.jpg", label: "操作の履歴(変更前と変更後)" },
     { src: "images/sme-logs-access.jpg", label: "閲覧・書き出しの記録" }
+  ],
+  tgsShots: [
+    { src: "images/tgs-route.jpg", label: "ルート一覧と、地点・道順の並び" },
+    { src: "images/tgs-talks.jpg", label: "地点の登録とネタ帳(耳で聞く要点と詳細メモ)" },
+    { src: "images/tgs-languages.jpg", label: "画面は日本語・英語・韓国語で切り替え" },
+    { src: "images/tgs-theme.jpg", label: "日の入り後は暗い表示に自動で切り替え" }
   ],
   gyomuShots: [
     { src: "images/gyomu-staff.jpg", label: "担当者のスマホ画面(わたしの業務・業務の追加)" },
