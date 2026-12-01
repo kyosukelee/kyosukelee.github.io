@@ -206,16 +206,16 @@ footer .wrap{display:flex;justify-content:space-between;padding-top:28px;padding
       <div>
         <article class="work" aria-labelledby="w6">
           <div class="work-head">
-            <h3 id="w6">Tour Guide Support</h3>
+            <h3 id="w6">Walking Tour Guide Support</h3>
             <p class="kind">徒歩ツアーのガイド向けの音声サポートアプリ / 開発中(ルートとネタ帳の登録まで)</p>
           </div>
-          <div class="shots" data-shots="tgsShots"></div>
+          <div class="shots" data-shots="wtgsShots"></div>
           <p class="shots-note">画面の見本データは架空のものです。画像をクリックすると拡大して開きます</p>
           <p class="problem">歩いて案内する観光ガイドは、道順・時間配分・話す内容を頭に入れたうえで、お客さんと向き合って話し続けます。新人や、慣れないエリアを担当するガイドほど、地図やメモを見る回数が増え、案内が途切れがちです。ガイド本人のイヤホンに、次の曲がり角、予定とのずれ、その場で話す要点を短い音声で届け、画面を見ずに案内できるようにするアプリを作っています。いまは、ルートと地点ごとのネタ帳を日本語・英語・韓国語で登録し、電波のない場所でも使えるよう端末に保存するところまでできています。</p>
           <ul class="tags"><li>TypeScript</li><li>React</li><li>Vite</li><li>PWA</li><li>IndexedDB</li><li>Service Worker</li><li>Geolocation API</li><li>Vitest</li><li>Playwright</li></ul>
           <div class="links">
-            <a class="btn primary" data-href="tgsDemo" target="_blank" rel="noopener">デモを開く</a>
-            <a class="btn" data-href="tgsRepo" target="_blank" rel="noopener">GitHubで見る</a>
+            <a class="btn primary" data-href="wtgsDemo" target="_blank" rel="noopener">デモを開く</a>
+            <a class="btn" data-href="wtgsRepo" target="_blank" rel="noopener">GitHubで見る</a>
           </div>
           <p class="note">デモには見本のルートが入っています。入力した内容はお使いのブラウザの中だけに保存され、ほかの人からは見えません。スマホで開くと、地点の「今いる場所で登録」も試せます。音声での案内は開発中です。</p>
           <details class="more">
@@ -561,7 +561,7 @@ footer .wrap{display:flex;justify-content:space-between;padding-top:28px;padding
         <div class="item now">
           <span class="when">2026年12月〜</span>
           <div>
-            <h3>Tour Guide Support</h3>
+            <h3>Walking Tour Guide Support</h3>
             <p>徒歩ツアーのガイドの耳に、道順・時間配分・話す内容を届けるアプリを、PWAで開発しています。ルートと地点ごとのネタ帳を3言語で登録し、電波がなくても使えるよう端末に保存するところまで動いています。</p>
           </div>
         </div>
@@ -627,8 +627,8 @@ const CONFIG = {
   tourRepo: "https://github.com/kyosukelee/tour-ops",
   gyomuRepo: "https://github.com/kyosukelee/as-is-analysis",
   gyomuDemo: "demo/as-is-analysis/",
-  tgsRepo: "https://github.com/kyosukelee/tour_guide_support",
-  tgsDemo: "demo/tour-guide-support/",
+  wtgsRepo: "https://github.com/kyosukelee/walking_tour_guide_support",
+  wtgsDemo: "demo/walking-tour-guide-support/",
   // 観光手配案件管理のデモ用アカウント(ログイン画面にも出ている、誰でも使える架空のアカウント)
   tourUsers: [["管理者", "admin@tour-ops.example"], ["手配担当", "staff1@tour-ops.example"], ["パスワード", "tour-ops-demo"]],
   demoAccountNote: "管理画面の閲覧専用デモアカウントは、ご希望の方にお知らせします。",
@@ -653,11 +653,11 @@ const CONFIG = {
     { src: "images/sme-logs.jpg", label: "操作の履歴(変更前と変更後)" },
     { src: "images/sme-logs-access.jpg", label: "閲覧・書き出しの記録" }
   ],
-  tgsShots: [
-    { src: "images/tgs-route.jpg", label: "ルート一覧と、地点・道順の並び" },
-    { src: "images/tgs-talks.jpg", label: "地点の登録とネタ帳(耳で聞く要点と詳細メモ)" },
-    { src: "images/tgs-languages.jpg", label: "画面は日本語・英語・韓国語で切り替え" },
-    { src: "images/tgs-theme.jpg", label: "日の入り後は暗い表示に自動で切り替え" }
+  wtgsShots: [
+    { src: "images/wtgs-route.jpg", label: "ルート一覧と、地点・道順の並び" },
+    { src: "images/wtgs-talks.jpg", label: "地点の登録とネタ帳(耳で聞く要点と詳細メモ)" },
+    { src: "images/wtgs-languages.jpg", label: "画面は日本語・英語・韓国語で切り替え" },
+    { src: "images/wtgs-theme.jpg", label: "日の入り後は暗い表示に自動で切り替え" }
   ],
   gyomuShots: [
     { src: "images/gyomu-staff.jpg", label: "担当者のスマホ画面(わたしの業務・業務の追加)" },
