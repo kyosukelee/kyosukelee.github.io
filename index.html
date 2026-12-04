@@ -153,7 +153,7 @@ details.more[open] .close-txt{display:inline}
 
 /* services */
 .services{display:grid;gap:32px}
-@media (min-width:880px){.services{grid-template-columns:repeat(3,1fr);gap:36px}}
+@media (min-width:880px){.services{grid-template-columns:repeat(2,1fr);gap:36px 48px}}
 .services div{border-top:2px solid var(--ai);padding-top:18px}
 .services h3{font-family:var(--serif);font-weight:500;font-size:18px;letter-spacing:.06em;margin:0 0 8px}
 .services p{margin:0;color:var(--sub);font-size:14.5px;line-height:1.85}
@@ -227,7 +227,7 @@ footer .wrap{display:flex;justify-content:space-between;padding-top:28px;padding
                 <ul>
                   <li>主役は生身のガイド。旅行者が一人で聞くセルフガイドの音声ツアーとは違い、ガイドの声と、その場で生まれるやりとりを置き換えない</li>
                   <li>アプリが受け持つのは「覚えておくこと」。道順・時間・話す要点を、必要な瞬間にだけ耳に届け、画面を見なくて済むようにする</li>
-                  <li>話の邪魔をしない。自動で流すのは道順と到着の合図だけにし、話す要点はガイドがイヤホンをタップしたときだけ流す</li>
+                  <li>話の邪魔をしない。自動で流すのは道順と到着の合図だけにし、話す要点はガイドがイヤホンをタップしたときだけ流す(設定で自動にも切り替えられる)</li>
                   <li>想定する使い手は、新人ガイドや慣れないエリアを担当するガイド。ガイド派遣会社や旅行会社が、ベテランのルートと話の要点を新人に配る使い方も見込む</li>
                   <li>外国人のお客さんを案内する場面を想定し、地点名と要点を言語ごとに持たせた</li>
                 </ul>
@@ -251,9 +251,9 @@ footer .wrap{display:flex;justify-content:space-between;padding-top:28px;padding
               <div>
                 <h4>設計で工夫したこと</h4>
                 <ul>
-                  <li>データの型、保存、登録の抜けの確認を画面から切り離し、位置情報と保存は差し替え口(インターフェース)を通して呼ぶようにした。画面を消したまま使う必要が出たら、同じ共通部分のままスマホアプリ(React Native)に移せる</li>
+                  <li>データの型、保存、登録の抜けの確認を画面から切り離し、位置情報・保存・読み上げ・合図音・イヤホン操作は差し替え口(インターフェース)を通して呼ぶようにした。画面を消したまま使う必要が出たら、同じ共通部分のままスマホアプリ(React Native)に移せる</li>
                   <li>保存は1件ずつ順に行い、名前の自動保存と位置の登録が同時に走っても、互いの変更を消さないようにした</li>
-                  <li>地点名と要点を言語ごとに持ち、画面の言語と読み上げの言語を分けた。外国人のお客さんを案内するガイドが、日本語の画面のまま英語や韓国語で案内を聞ける</li>
+                  <li>地点名と要点を言語ごとに持ち、画面の言語と読み上げの言語を分けた。外国人のお客さんに英語や韓国語で話すとき、ガイドが日本語の画面のまま、その言語の要点を耳で確かめながら案内できる</li>
                   <li>日の出・日の入りは通信せずに端末内で計算する。国立天文台の暦と1分以内で一致することを、テストで確かめた</li>
                   <li>通知は優先度の高い順に1つずつ、間をあけて流す。位置の誤差が大きいときは判定に使わず、曲がり角の通知を取りこぼしても先の地点で追いつく</li>
                   <li>単体テスト45件と、本物のブラウザで操作する画面テスト38項目で確かめた。読み上げとイヤホン操作は記録用に差し替え、試運転で「何を、どの順で読んだか」まで確かめている</li>
@@ -311,7 +311,7 @@ footer .wrap{display:flex;justify-content:space-between;padding-top:28px;padding
                 <ul>
                   <li>会社ごとのデータを、APIの確認とAWSの権限(IAM)の二重で分けた。顧客企業のデータを読み書きするときは、その会社のデータにしか触れない権限をリクエストごとに一時的に発行し、アプリのコードに誤りがあっても他社のデータには届かない</li>
                   <li>担当者は自分の業務だけが見え、同じ部門の人の業務も見えない。困っていることを正直に書いてもらうため</li>
-                  <li>費用を常時無料の範囲に収めるよう設計した(DynamoDBの容量の上限、APIの1秒あたりのリクエスト数の上限、月約1,000円の予算アラート)</li>
+                  <li>待機中の固定費がかからない構成にし、DynamoDBの容量とAPIの1秒あたりのリクエスト数に上限を設けた。生成AIなど使った分だけかかる費用は、月約1,000円の予算アラートで見張る</li>
                   <li>AIに送る前に、送り先(モデルとリージョン)と送る内容を画面に示し、取引先の名前など不要な個人情報を消したことの確認を必須にした。送信のたびに記録を残す</li>
                   <li>AIの出力はそのまま使わず、決まった項目と値の範囲(頻度の種類、時間の上限など)にプログラムで整えてから表示し、人が確かめるまで確定しない</li>
                   <li>優先順位の評価でAIに送るのは、業務の名前・部門・頻度・時間・道具・困っていることだけにした。担当者の名前とメモは送らない</li>
@@ -373,7 +373,7 @@ footer .wrap{display:flex;justify-content:space-between;padding-top:28px;padding
                   <li>添付書類はファイルの中身で種類を確かめ(拡張子は信用しない)、ログインした担当者だけが開ける。開いた記録も操作ログに残る</li>
                   <li>エラー監視(Sentry)には、ログイン情報や案件の中身を送らない</li>
                   <li>単体テスト77件と、本番と同じビルドを本物のブラウザで操作する画面テスト20件を、変更のたびに自動で実行し、Dockerでも同じ構成で起動できることを確かめた</li>
-                  <li>これまでの制作物(Python・FastAPI、Supabase)とは別の構成で作り、領域ごとに乗り換え先も決めた</li>
+                  <li>これまでの制作物(Python・FastAPI、Supabase)とは別の構成で作り、規模が大きくなったときの移行先も、機能の部分ごとに決めておいた</li>
                 </ul>
               </div>
             </div>
@@ -392,7 +392,7 @@ footer .wrap{display:flex;justify-content:space-between;padding-top:28px;padding
           <div class="links">
             <a class="btn" data-href="smeRepo" target="_blank" rel="noopener">GitHubで見る</a>
           </div>
-          <p class="note">ログイン機能を実装する前の開発版のため、公開デモはありません。GitHubの手順で、お手元のDockerで動かせます。</p>
+          <p class="note">ログイン画面は未実装の開発版で、画面の「利用者を切り替える(開発用)」で利用者を切り替えて、承認や操作の履歴を確かめています。そのため公開デモはありません。GitHubの手順で、お手元のDockerで動かせます。</p>
           <details class="more">
             <summary><span class="open-txt">機能と設計の詳細を見る</span><span class="close-txt">詳細を閉じる</span></summary>
             <div class="more-body">
@@ -516,7 +516,7 @@ footer .wrap{display:flex;justify-content:space-between;padding-top:28px;padding
     <div class="wrap sec-grid">
       <div class="sec-head">
         <h2>経歴<span class="en">Career</span></h2>
-        <p>店舗、営業、物流、管理部門の現場を経て、業務の自動化へ。いまは現場の情報共有の仕組みづくりに取り組みたいと考えています。</p>
+        <p>店舗、営業、物流、管理部門の現場を経て、業務の自動化へ。いまは、中小企業の現場の情報共有と業務の仕組みづくりに取り組んでいます。</p>
       </div>
       <div class="career">
         <div class="item">
@@ -541,7 +541,14 @@ footer .wrap{display:flex;justify-content:space-between;padding-top:28px;padding
           </div>
         </div>
         <div class="item">
-          <span class="when">2026年</span>
+          <span class="when">2020年〜</span>
+          <div>
+            <h3>警備・タクシー乗務員</h3>
+            <p>警備などの仕事を経て、2025年6月からタクシー乗務員。現場で働きながら、2026年から生成AIを使った仕組みづくりに取り組んでいます。</p>
+          </div>
+        </div>
+        <div class="item">
+          <span class="when">2026年9月〜</span>
           <div>
             <h3>社内ポータル(タクシー会社向けPOC)</h3>
             <p>現場の情報共有の課題を、無料のツールで解決できるかを検証するために作成しました。</p>
@@ -600,7 +607,7 @@ footer .wrap{display:flex;justify-content:space-between;padding-top:28px;padding
             <li>MOS Excel 2016 Expert</li>
             <li>日商簿記2級</li>
             <li>販売士1級</li>
-            <li>宅地建物取引士 資格登録済み</li>
+            <li>宅地建物取引士試験 合格(資格登録済み)</li>
             <li>AFP(日本FP協会認定)</li>
           </ul></dd>
         </dl>
@@ -619,6 +626,7 @@ footer .wrap{display:flex;justify-content:space-between;padding-top:28px;padding
         <div><h3>情報共有の仕組みづくり</h3><p>張り紙や口頭、グループLINEに散らばった連絡を、スマホで見られる一つの場所にまとめます。</p></div>
         <div><h3>小さな業務ツールの開発</h3><p>予約や清掃の記録、日々の報告など、今の業務に合わせた画面を、無料・低コストのサービスで作ります。</p></div>
         <div><h3>業務の自動化</h3><p>Excelや基幹システムへの転記など、毎日の繰り返し作業を自動化します。</p></div>
+        <div><h3>業務の棚卸しと改善の提案</h3><p>誰がどの業務にどれだけ時間を使っているかを一緒に洗い出し、減らせる時間と費用の回収の目安を示して、取り組む順番を決めます。</p></div>
       </div>
     </div>
   </section>
