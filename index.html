@@ -204,6 +204,68 @@ footer .wrap{display:flex;justify-content:space-between;padding-top:28px;padding
         <p>「誰の、どんな困りごとを、どう減らすか」から考えて作りました。</p>
       </div>
       <div>
+        <article class="work" aria-labelledby="w7">
+          <div class="work-head">
+            <h3 id="w7">バックオフィスAIエージェント</h3>
+            <p class="kind">一人法人の経理・法務・総務を、複数のAIの分担で回す仕組み / 開発中(請求書の処理まで)</p>
+          </div>
+          <div class="shots" data-shots="officeShots"></div>
+          <p class="shots-note">会社、取引先、請求書、口座はすべて架空です。画像をクリックすると拡大して開きます</p>
+          <p class="problem">一人や少人数の会社では、請求書の確認、仕訳、支払いの準備を、代表が本業の合間に抱えがちです。このツールは、届いた請求書を複数のAIエージェントが分担して読み、契約の単価や登録してある振込先と照らし合わせ、仕訳と支払予定の案を作ります。単価の食い違い、同じ請求書の二重送付、振込先だけを差し替えた偽の請求書は、理由を付けて代表に知らせます。</p>
+          <p class="problem">AIが作るのは計画までです。会計への書き込みは、代表が中身を確かめて承認した計画だけを、AIを使わない「実行係」が行います。この線引きをAIへの指示だけに頼らず、AWSの権限で守る設計にしました。</p>
+          <ul class="tags"><li>Python</li><li>LangGraph</li><li>Amazon Bedrock</li><li>React</li><li>TypeScript</li><li>AWS Lambda</li><li>Step Functions</li><li>API Gateway</li><li>DynamoDB</li><li>Cognito</li><li>CloudFront</li><li>AWS CDK</li></ul>
+          <div class="links">
+            <a class="btn primary" data-href="officeDemo" target="_blank" rel="noopener">デモを開く</a>
+            <a class="btn" data-href="officeRepo" target="_blank" rel="noopener">GitHubで見る</a>
+          </div>
+          <p class="note">デモはブラウザ内のみで動く見本版で、ログインの入力は要りません。「見本の代表として入る」を押すと、計画の確認、承認、差し戻しを試せます。計画はあらかじめ記録したもので、その場でAIは動きません。1回承認したあとに「新しく計画を作る」からもう一度承認すると、二重登録を止める様子も見られます。</p>
+          <details class="more">
+            <summary><span class="open-txt">機能と設計の詳細を見る</span><span class="close-txt">詳細を閉じる</span></summary>
+            <div class="more-body">
+              <div>
+                <h4>できること</h4>
+                <ul>
+                  <li>請求書PDFの読み取り。明細、税率、登録番号、支払期限、振込先を抜き出し、金額の計算が合うかを確かめる</li>
+                  <li>契約の単価、登録してある振込先、インボイスの登録番号(デモ用のリスト)、二重送付との照合</li>
+                  <li>仕訳と支払予定の案。支払期限が金融機関の休業日なら前の営業日にし、翌月分の前払いは前払費用にする</li>
+                  <li>単価が契約と違うときの、取引先への確認メールの下書き(送信はしない)</li>
+                  <li>作成とは別のAIモデルによる一次確認</li>
+                  <li>代表の承認と、理由を付けた差し戻し。すべての請求書を開くまで承認できない</li>
+                  <li>担当ごとに、何を受け取り、どう判断し、何を渡したかを見られる画面</li>
+                  <li>仕訳、支払予定、誰が何をしたかの監査ログの一覧</li>
+                </ul>
+              </div>
+              <div>
+                <h4>設計で工夫したこと</h4>
+                <ul>
+                  <li>答えが一つに決まる照合と計算はプログラムに任せ、AIには書類の読み取り、勘定科目の選択、文面の作成を任せた</li>
+                  <li>審査のAIには、作成側の判断を見せずに書類から見立てを出させ、計画との突き合わせはプログラムで行う。同じ思い込みを引き継がせないため</li>
+                  <li>会計に書き込む権限は、AWSの権限(IAM)で実行係だけに与えた。この線引きが崩れていないかを自動テストで確かめている</li>
+                  <li>承認は計画のハッシュに対して行う。承認後に計画、請求書、契約のどれかが変わると、実行せずに代表の確認に戻す</li>
+                  <li>同じ取引先と請求番号の仕訳は、計画を作り直しても2回は登録できない</li>
+                  <li>支払いには、請求書に書かれた口座ではなく登録してある口座を使う。口座が違うときは、請求書に書かれた番号ではなく、登録してある電話番号への確認を促す</li>
+                  <li>監査ログの更新と削除は、すべての処理で拒否している</li>
+                  <li>正解データを用意し、AIの読み取りと判断を毎回突き合わせられるようにした</li>
+                  <li>自動テスト100件(AWSとAIは模擬)と、AWSとログインを模擬した環境でのブラウザ操作で確かめた。AWS上でも、本物のAIによる計画の作成から承認、実行、二重登録の停止までを確認している</li>
+                </ul>
+              </div>
+              <div>
+                <h4>今後の予定</h4>
+                <ul>
+                  <li>外注先との契約と支払い(契約書とひな形の比較、源泉徴収とインボイスの判定、代表との取引の印付け)</li>
+                  <li>月次締め(締めのチェックリスト、試算表の異常値の確認、発行する請求書の送付の手配)</li>
+                </ul>
+              </div>
+              <div>
+                <h4>扱わないこと</h4>
+                <ul>
+                  <li>自社の中で使うことを前提にしたツールです。税務申告書の作成、税務相談、法律の判断は扱いません</li>
+                </ul>
+              </div>
+            </div>
+          </details>
+        </article>
+
         <article class="work" aria-labelledby="w6">
           <div class="work-head">
             <h3 id="w6">Walking Tour Guide Support</h3>
@@ -596,6 +658,13 @@ footer .wrap{display:flex;justify-content:space-between;padding-top:28px;padding
             <p>徒歩ツアーのガイドの耳に、道順・時間配分・話す内容を届けるアプリを、PWAで開発しています。ルートと地点ごとのネタ帳を3言語で登録し、地点や曲がり角に近づくとイヤホンで知らせ、予定とのずれの通知とツアーの振り返りまで動いています。</p>
           </div>
         </div>
+        <div class="item now">
+          <span class="when">2026年12月〜</span>
+          <div>
+            <h3>バックオフィスAIエージェント</h3>
+            <p>請求書の読み取りから仕訳と支払予定の案までを複数のAIエージェントで分担し、代表が承認した計画だけを実行する仕組みを、AWSのサーバーレス構成で開発しています。請求書の処理が一通り動いています。</p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -659,6 +728,8 @@ const CONFIG = {
   tourRepo: "https://github.com/kyosukelee/tour-ops",
   gyomuRepo: "https://github.com/kyosukelee/as-is-analysis",
   gyomuDemo: "demo/as-is-analysis/",
+  officeRepo: "https://github.com/kyosukelee/backoffice-agents",
+  officeDemo: "demo/backoffice-agents/",
   wtgsRepo: "https://github.com/kyosukelee/walking_tour_guide_support",
   wtgsDemo: "demo/walking-tour-guide-support/",
   // 観光手配案件管理のデモ用アカウント(ログイン画面にも出ている、誰でも使える架空のアカウント)
@@ -684,6 +755,12 @@ const CONFIG = {
     { src: "images/sme-workflow-settings.jpg", label: "承認ルートの設定" },
     { src: "images/sme-logs.jpg", label: "操作の履歴(変更前と変更後)" },
     { src: "images/sme-logs-access.jpg", label: "閲覧・書き出しの記録" }
+  ],
+  officeShots: [
+    { src: "images/office-approval.jpg", label: "計画の確認と承認(振込先を差し替えた偽の請求書)" },
+    { src: "images/office-price.jpg", label: "契約と単価が違う請求書と、確認メールの下書き" },
+    { src: "images/office-agents.jpg", label: "エージェントの動き(担当ごとの判断)" },
+    { src: "images/office-records.jpg", label: "登録した仕訳、支払予定、監査ログ" }
   ],
   wtgsShots: [
     { src: "images/wtgs-route.jpg", label: "ルート一覧と、地点・道順の並び" },
