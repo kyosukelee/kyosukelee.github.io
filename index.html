@@ -207,12 +207,13 @@ footer .wrap{display:flex;justify-content:space-between;padding-top:28px;padding
         <article class="work" aria-labelledby="w7">
           <div class="work-head">
             <h3 id="w7">バックオフィスAIエージェント</h3>
-            <p class="kind">一人法人の経理・法務・総務を、複数のAIの分担で回す仕組み / 開発中(請求書の処理まで)</p>
+            <p class="kind">代表一人で運営する会社(一人法人)のための、経理・法務・総務の仕組み / 開発中(請求書の処理まで)</p>
           </div>
           <div class="shots" data-shots="officeShots"></div>
           <p class="shots-note">会社、取引先、請求書、口座はすべて架空です。画像をクリックすると拡大して開きます</p>
-          <p class="problem">一人や少人数の会社では、請求書の確認、仕訳、支払いの準備を、代表が本業の合間に抱えがちです。このツールは、届いた請求書を複数のAIエージェントが分担して読み、契約の単価や登録してある振込先と照らし合わせ、仕訳と支払予定の案を作ります。単価の食い違い、同じ請求書の二重送付、振込先だけを差し替えた偽の請求書は、理由を付けて代表に知らせます。</p>
-          <p class="problem">AIが作るのは計画までです。会計への書き込みは、代表が中身を確かめて承認した計画だけを、AIを使わない「実行係」が行います。この線引きをAIへの指示だけに頼らず、AWSの権限で守る設計にしました。</p>
+          <p class="problem">一人法人では、請求書の確認も、仕訳も、支払いの準備も、代表が本業の合間に行います。担当者を分けられないので、自分で作ったものを自分で確かめることになり、見落としに気づきにくくなります。</p>
+          <p class="problem">このツールは、ふつうの会社なら経理・法務・総務の担当者が分担する仕事を、複数のAIエージェントに割り当てます。届いた請求書を契約の単価や登録してある振込先と照らし合わせ、仕訳と支払予定の案を作り、別のAIが独立に見直します。単価の食い違い、二重送付、振込先だけを差し替えた偽の請求書は、理由を付けて代表に知らせます。</p>
+          <p class="problem">最後に決めるのは代表です。AIが作るのは計画までで、代表が承認した分だけを、AIを使わない「実行係」が会計に書き込みます。この線引きは、AIへの指示だけに頼らず、AWSの権限で守っています。</p>
           <ul class="tags"><li>Python</li><li>LangGraph</li><li>Amazon Bedrock</li><li>React</li><li>TypeScript</li><li>AWS Lambda</li><li>Step Functions</li><li>API Gateway</li><li>DynamoDB</li><li>Cognito</li><li>CloudFront</li><li>AWS CDK</li></ul>
           <div class="links">
             <a class="btn primary" data-href="officeDemo" target="_blank" rel="noopener">デモを開く</a>
@@ -259,7 +260,7 @@ footer .wrap{display:flex;justify-content:space-between;padding-top:28px;padding
               <div>
                 <h4>扱わないこと</h4>
                 <ul>
-                  <li>自社の中で使うことを前提にしたツールです。税務申告書の作成、税務相談、法律の判断は扱いません</li>
+                  <li>一人法人が自社の中で使うことを前提にしたツールです。税務申告書の作成、税務相談、法律の判断は扱いません</li>
                 </ul>
               </div>
             </div>
@@ -662,7 +663,7 @@ footer .wrap{display:flex;justify-content:space-between;padding-top:28px;padding
           <span class="when">2026年12月〜</span>
           <div>
             <h3>バックオフィスAIエージェント</h3>
-            <p>請求書の読み取りから仕訳と支払予定の案までを複数のAIエージェントで分担し、代表が承認した計画だけを実行する仕組みを、AWSのサーバーレス構成で開発しています。請求書の処理が一通り動いています。</p>
+            <p>一人法人での利用を前提に、請求書の読み取りから仕訳と支払予定の案までを複数のAIエージェントで分担し、代表が承認した計画だけを実行する仕組みを、AWSのサーバーレス構成で開発しています。請求書の処理が一通り動いています。</p>
           </div>
         </div>
       </div>
