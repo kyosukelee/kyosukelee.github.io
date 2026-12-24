@@ -1,6 +1,6 @@
 // ビルド時に自動生成。手で編集しない
-const CACHE = 'walking-tour-guide-support-e21554d36c7b';
-const PRECACHE = ["./","./assets/index-DhxHemiY.js","./assets/demo-Dbkoqnuj.js","./assets/demo-route-CuDjc7n0.js","./assets/leaflet-src-CQe65Mq0.js","./assets/index-DegQ_Tid.css","./manifest.webmanifest","./icon.svg","./icon-192.png","./icon-512.png","./icon-maskable-512.png","./apple-touch-icon.png"];
+const CACHE = 'walking-tour-guide-support-2ab6b3e0e3aa';
+const PRECACHE = ["./","./assets/index-vOFwPfRW.js","./assets/demo-DzQh5nx7.js","./assets/demo-route-Dg_u_REN.js","./assets/leaflet-src-Br0ZyMT2.js","./assets/index-DegQ_Tid.css","./manifest.webmanifest","./icon.svg","./icon-192.png","./icon-512.png","./icon-maskable-512.png","./apple-touch-icon.png"];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
