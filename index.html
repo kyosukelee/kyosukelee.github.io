@@ -140,6 +140,7 @@ details.more[open] .close-txt{display:inline}
 footer .wrap{display:flex;justify-content:space-between;padding-top:28px;padding-bottom:40px;font-size:12px;color:var(--faint);letter-spacing:.1em}
 
 /* 韓国風:韓紙の白、墨、青花白磁の青、ポジャギ(布を継いだ包み)と伝統文様 */
+.bojagi-btn{display:block;width:100%;max-width:340px;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .bojagi pattern{fill:none;stroke-width:2;stroke-linecap:square;stroke-linejoin:miter}
 .bojagi .inkp{stroke:#1F4A80}.bojagi .lightp{stroke:#DCE8F5}
 .bojagi .inkp .f{fill:#F7F9FC}.bojagi .lightp .f{fill:#DCE8F5;stroke:#17365F;stroke-width:.8}
@@ -212,14 +213,15 @@ details.more{border:0;margin:14px 0 0}details.more summary{padding:6px 0;font-si
 </style>
 <script>
 /* 布の動きを3種類から選ぶ。同じ動きは続けない */
-(() => {
+function pickMotion() {
   let last = null;
   try { last = sessionStorage.getItem('motion'); } catch (e) {}
   const list = ['gather', 'tetris', 'slide'].filter(m => m !== last);
   const m = list[Math.floor(Math.random() * list.length)];
   document.documentElement.dataset.motion = m;
   try { sessionStorage.setItem('motion', m); } catch (e) {}
-})();
+}
+pickMotion();
 </script>
 </head>
 <body>
@@ -238,7 +240,7 @@ details.more{border:0;margin:14px 0 0}details.more summary{padding:6px 0;font-si
       <div>
         <h1>現場の困りごとを、<br>小さな仕組みで。</h1>
       </div>
-      <svg class="bojagi" viewBox="0 0 320 240" aria-hidden="true"><defs><pattern id="p-aja" class="inkp" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M12 12H28V28H12ZM20 0V12M20 28V40M0 20H12M28 20H40M0 8H8V0M32 0V8H40M0 32H8V40M32 40V32H40"/></pattern><pattern id="p-aja-l" class="lightp" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M12 12H28V28H12ZM20 0V12M20 28V40M0 20H12M28 20H40M0 8H8V0M32 0V8H40M0 32H8V40M32 40V32H40"/></pattern><pattern id="p-bit" class="inkp" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M0 0L26 26M26 0L0 26"/><path class="f" d="M13 8.5L17.5 13L13 17.5L8.5 13Z"/></pattern><pattern id="p-bit-l" class="lightp" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M0 0L26 26M26 0L0 26"/><path class="f" d="M13 8.5L17.5 13L13 17.5L8.5 13Z"/></pattern><pattern id="p-noe" class="inkp" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M3 25V3H25V21H9V9H19V15H14"/></pattern><pattern id="p-noe-l" class="lightp" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M3 25V3H25V21H9V9H19V15H14"/></pattern></defs><g class="pc" style="--x:-187px;--y:-134px;--r:14deg;--d:0ms;--td:1360ms;--tx:28px;--ty:-156px;--tr:-90deg;--sd:780ms;--sx:-210px;--sy:0px"><rect x="0" y="0" width="120" height="96" fill="#12294A"/><rect class="on" x="0" y="0" width="120" height="96" fill="url(#p-aja-l)"/><rect class="st" x="0" y="0" width="120" height="96"/></g><g class="pc" style="--x:45px;--y:-297px;--r:-17deg;--d:210ms;--td:1530ms;--tx:-28px;--ty:-104px;--tr:90deg;--sd:520ms;--sx:0px;--sy:-150px"><rect x="120" y="0" width="110" height="44" fill="#8198B0"/><rect class="st" x="120" y="0" width="110" height="44"/></g><g class="pc" style="--x:234px;--y:-114px;--r:20deg;--d:70ms;--td:1190ms;--tx:28px;--ty:-188px;--tr:-90deg;--sd:910ms;--sx:210px;--sy:0px"><rect x="230" y="0" width="90" height="128" fill="#3B4654"/><rect class="on" x="230" y="0" width="90" height="128" fill="url(#p-bit-l)"/><rect class="st" x="230" y="0" width="90" height="128"/></g><g class="pc" style="--x:129px;--y:-293px;--r:-23deg;--d:350ms;--td:1020ms;--tx:-28px;--ty:-188px;--tr:90deg;--sd:0ms;--sx:0px;--sy:-150px"><rect x="120" y="44" width="110" height="84" fill="#24507F"/><rect class="on" x="120" y="44" width="110" height="84" fill="url(#p-noe-l)"/><rect class="st" x="120" y="44" width="110" height="84"/></g><g class="pc" style="--x:-262px;--y:98px;--r:26deg;--d:140ms;--td:170ms;--tx:28px;--ty:-300px;--tr:-90deg;--sd:1040ms;--sx:-210px;--sy:0px"><rect x="0" y="96" width="64" height="144" fill="#24507F"/><rect class="st" x="0" y="96" width="64" height="144"/></g><g class="pc" style="--x:-236px;--y:42px;--r:-29deg;--d:490ms;--td:850ms;--tx:-28px;--ty:-228px;--tr:90deg;--sd:260ms;--sx:-210px;--sy:0px"><rect x="64" y="96" width="56" height="72" fill="#E6E9EC"/><rect class="on" x="64" y="96" width="56" height="72" fill="url(#p-noe)"/><rect class="st" x="64" y="96" width="56" height="72"/></g><g class="pc" style="--x:124px;--y:284px;--r:32deg;--d:630ms;--td:0ms;--tx:28px;--ty:-300px;--tr:-90deg;--sd:130ms;--sx:0px;--sy:130px"><rect x="120" y="128" width="136" height="112" fill="#12294A"/><g class="cloud"><g transform="translate(132 138) scale(1.22)" style="stroke-width:2.30"><path pathLength="1" d="M3 58C13 59 16 51 23 47A12 12 0 0 1 34 27A18 18 0 0 1 67 20A16 16 0 0 1 88 44A10.5 10.5 0 0 1 75 60A14 14 0 0 1 50 61A11 11 0 0 1 31 58C22 63 11 63 3 58"/><path pathLength="1" d="M67 20A10.5 10.5 0 0 1 46.7 25.4A6.8 6.8 0 0 1 59.9 21.9"/><path pathLength="1" d="M34 27A7.6 7.6 0 0 1 25.3 39.5A4.8 4.8 0 0 1 30.8 31.6"/><path pathLength="1" d="M88 44A7 7 0 0 1 78.8 33.4A4.4 4.4 0 0 1 84.6 40.1"/><path pathLength="1" d="M50 61A7.8 7.8 0 0 1 63.9 53.9A5 5 0 0 1 55.0 58.5"/></g></g><rect class="st" x="120" y="128" width="136" height="112"/></g><g class="pc" style="--x:262px;--y:65px;--r:-35deg;--d:280ms;--td:680ms;--tx:-28px;--ty:-236px;--tr:90deg;--sd:390ms;--sx:210px;--sy:0px"><rect x="256" y="128" width="64" height="48" fill="#7C3A2E"/><rect class="st" x="256" y="128" width="64" height="48"/></g><g class="pc" style="--x:190px;--y:130px;--r:38deg;--d:420ms;--td:340ms;--tx:28px;--ty:-300px;--tr:-90deg;--sd:1170ms;--sx:0px;--sy:130px"><rect x="256" y="176" width="64" height="64" fill="#E6E9EC"/><rect class="on" x="256" y="176" width="64" height="64" fill="url(#p-bit)"/><rect class="st" x="256" y="176" width="64" height="64"/></g><g class="pc" style="--x:-189px;--y:233px;--r:-41deg;--d:560ms;--td:510ms;--tx:-28px;--ty:-300px;--tr:90deg;--sd:650ms;--sx:0px;--sy:130px"><rect x="64" y="168" width="56" height="72" fill="#3B4654"/><rect class="st" x="64" y="168" width="56" height="72"/></g></svg>
+      <button type="button" class="bojagi-btn" aria-label="布の組み合わせを変える"><svg class="bojagi" viewBox="0 0 320 240" aria-hidden="true"><defs><pattern id="p-aja" class="inkp" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M12 12H28V28H12ZM20 0V12M20 28V40M0 20H12M28 20H40M0 8H8V0M32 0V8H40M0 32H8V40M32 40V32H40"/></pattern><pattern id="p-aja-l" class="lightp" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M12 12H28V28H12ZM20 0V12M20 28V40M0 20H12M28 20H40M0 8H8V0M32 0V8H40M0 32H8V40M32 40V32H40"/></pattern><pattern id="p-bit" class="inkp" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M0 0L26 26M26 0L0 26"/><path class="f" d="M13 8.5L17.5 13L13 17.5L8.5 13Z"/></pattern><pattern id="p-bit-l" class="lightp" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M0 0L26 26M26 0L0 26"/><path class="f" d="M13 8.5L17.5 13L13 17.5L8.5 13Z"/></pattern><pattern id="p-noe" class="inkp" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M3 25V3H25V21H9V9H19V15H14"/></pattern><pattern id="p-noe-l" class="lightp" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M3 25V3H25V21H9V9H19V15H14"/></pattern></defs><g class="pc" style="--x:-187px;--y:-134px;--r:14deg;--d:0ms;--td:1360ms;--tx:28px;--ty:-156px;--tr:-90deg;--sd:780ms;--sx:-210px;--sy:0px"><rect x="0" y="0" width="120" height="96" fill="#12294A"/><rect class="on" x="0" y="0" width="120" height="96" fill="url(#p-aja-l)"/><rect class="st" x="0" y="0" width="120" height="96"/></g><g class="pc" style="--x:45px;--y:-297px;--r:-17deg;--d:210ms;--td:1530ms;--tx:-28px;--ty:-104px;--tr:90deg;--sd:520ms;--sx:0px;--sy:-150px"><rect x="120" y="0" width="110" height="44" fill="#8198B0"/><rect class="st" x="120" y="0" width="110" height="44"/></g><g class="pc" style="--x:234px;--y:-114px;--r:20deg;--d:70ms;--td:1190ms;--tx:28px;--ty:-188px;--tr:-90deg;--sd:910ms;--sx:210px;--sy:0px"><rect x="230" y="0" width="90" height="128" fill="#3B4654"/><rect class="on" x="230" y="0" width="90" height="128" fill="url(#p-bit-l)"/><rect class="st" x="230" y="0" width="90" height="128"/></g><g class="pc" style="--x:129px;--y:-293px;--r:-23deg;--d:350ms;--td:1020ms;--tx:-28px;--ty:-188px;--tr:90deg;--sd:0ms;--sx:0px;--sy:-150px"><rect x="120" y="44" width="110" height="84" fill="#24507F"/><rect class="on" x="120" y="44" width="110" height="84" fill="url(#p-noe-l)"/><rect class="st" x="120" y="44" width="110" height="84"/></g><g class="pc" style="--x:-262px;--y:98px;--r:26deg;--d:140ms;--td:170ms;--tx:28px;--ty:-300px;--tr:-90deg;--sd:1040ms;--sx:-210px;--sy:0px"><rect x="0" y="96" width="64" height="144" fill="#24507F"/><rect class="st" x="0" y="96" width="64" height="144"/></g><g class="pc" style="--x:-236px;--y:42px;--r:-29deg;--d:490ms;--td:850ms;--tx:-28px;--ty:-228px;--tr:90deg;--sd:260ms;--sx:-210px;--sy:0px"><rect x="64" y="96" width="56" height="72" fill="#E6E9EC"/><rect class="on" x="64" y="96" width="56" height="72" fill="url(#p-noe)"/><rect class="st" x="64" y="96" width="56" height="72"/></g><g class="pc" style="--x:124px;--y:284px;--r:32deg;--d:630ms;--td:0ms;--tx:28px;--ty:-300px;--tr:-90deg;--sd:130ms;--sx:0px;--sy:130px"><rect x="120" y="128" width="136" height="112" fill="#12294A"/><g class="cloud"><g transform="translate(132 138) scale(1.22)" style="stroke-width:2.30"><path pathLength="1" d="M3 58C13 59 16 51 23 47A12 12 0 0 1 34 27A18 18 0 0 1 67 20A16 16 0 0 1 88 44A10.5 10.5 0 0 1 75 60A14 14 0 0 1 50 61A11 11 0 0 1 31 58C22 63 11 63 3 58"/><path pathLength="1" d="M67 20A10.5 10.5 0 0 1 46.7 25.4A6.8 6.8 0 0 1 59.9 21.9"/><path pathLength="1" d="M34 27A7.6 7.6 0 0 1 25.3 39.5A4.8 4.8 0 0 1 30.8 31.6"/><path pathLength="1" d="M88 44A7 7 0 0 1 78.8 33.4A4.4 4.4 0 0 1 84.6 40.1"/><path pathLength="1" d="M50 61A7.8 7.8 0 0 1 63.9 53.9A5 5 0 0 1 55.0 58.5"/></g></g><rect class="st" x="120" y="128" width="136" height="112"/></g><g class="pc" style="--x:262px;--y:65px;--r:-35deg;--d:280ms;--td:680ms;--tx:-28px;--ty:-236px;--tr:90deg;--sd:390ms;--sx:210px;--sy:0px"><rect x="256" y="128" width="64" height="48" fill="#7C3A2E"/><rect class="st" x="256" y="128" width="64" height="48"/></g><g class="pc" style="--x:190px;--y:130px;--r:38deg;--d:420ms;--td:340ms;--tx:28px;--ty:-300px;--tr:-90deg;--sd:1170ms;--sx:0px;--sy:130px"><rect x="256" y="176" width="64" height="64" fill="#E6E9EC"/><rect class="on" x="256" y="176" width="64" height="64" fill="url(#p-bit)"/><rect class="st" x="256" y="176" width="64" height="64"/></g><g class="pc" style="--x:-189px;--y:233px;--r:-41deg;--d:560ms;--td:510ms;--tx:-28px;--ty:-300px;--tr:90deg;--sd:650ms;--sx:0px;--sy:130px"><rect x="64" y="168" width="56" height="72" fill="#3B4654"/><rect class="st" x="64" y="168" width="56" height="72"/></g></svg></button>
     </div>
   </div>
 
@@ -970,6 +972,117 @@ document.querySelectorAll('.shots').forEach(box => {
 document.querySelectorAll('.delta .draw').forEach(p => {
   p.style.setProperty('--len', Math.ceil(p.getTotalLength ? p.getTotalLength() : 800));
 });
+
+/* ポジャギをタップすると、布の形・色・文様を組み替える。雲の布は必ず1枚入れる */
+(() => {
+  const btn = document.querySelector('.bojagi-btn');
+  const svg = btn.querySelector('.bojagi');
+  const cloud = svg.querySelector('.cloud > g').innerHTML;
+  const COLORS = { k: '#12294A', d: '#24507F', g: '#3B4654', c: '#8198B0', w: '#E6E9EC', r: '#7C3A2E' };
+  const W = 320, H = 240, COUNT = 10, MIN = 44;
+  const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+  const pick = a => a[rnd(0, a.length - 1)];
+  const near = (a, b) => a.x <= b.x + b.w && b.x <= a.x + a.w && a.y <= b.y + b.h && b.y <= a.y + a.h;
+
+  function cut() {
+    // 四隅のどこかに雲の布を置き、残りを切り分ける
+    const w = rnd(16, 19) * 8, h = rnd(13, 15) * 8;
+    const x = pick([0, W - w]), y = pick([0, H - h]);
+    const rest = pick([true, false])
+      ? [{ x: x ? 0 : w, y: 0, w: W - w, h: H }, { x, y: y ? 0 : h, w, h: H - h }]
+      : [{ x: 0, y: y ? 0 : h, w: W, h: H - h }, { x: x ? 0 : w, y, w: W - w, h }];
+    while (rest.length < COUNT - 1) {
+      rest.sort((a, b) => b.w * b.h - a.w * a.h);
+      const p = rest.shift();
+      const wide = p.w > p.h * 1.15 || (p.w > p.h * .85 && Math.random() < .5);
+      const len = wide ? p.w : p.h;
+      if (len < MIN * 2) return null;
+      const s = Math.min(len - MIN, Math.max(MIN, Math.round(len * (.36 + Math.random() * .28) / 4) * 4));
+      rest.push(...(wide
+        ? [{ ...p, w: s }, { ...p, x: p.x + s, w: p.w - s }]
+        : [{ ...p, h: s }, { ...p, y: p.y + s, h: p.h - s }]));
+    }
+    return [{ x, y, w, h, cloud: true, color: 'k' }, ...rest];
+  }
+
+  function dye(ps) {
+    // 隣り合う布は色も文様も変える。赤は小さめの布1枚だけ
+    const small = ps.slice(1).sort((a, b) => a.w * a.h - b.w * b.h).slice(0, 3);
+    pick(small).color = 'r';
+    const bag = { k: 1, d: 2, g: 2, c: 2, w: 3 };
+    for (const p of ps) {
+      const side = ps.filter(q => q !== p && near(p, q));
+      if (!p.color) {
+        const ok = Object.keys(bag).filter(c => bag[c] > 0 && !side.some(q => q.color === c));
+        if (!ok.length) return false;
+        p.color = pick(ok);
+        bag[p.color]--;
+      }
+    }
+    let plain = 2;
+    for (const p of [...ps].sort(() => Math.random() - .5)) {
+      if (p.cloud || p.color === 'r') continue;
+      if (plain > 0) { plain--; continue; }
+      const ok = ['aja', 'bit', 'noe'].filter(k => !ps.some(q => q !== p && near(p, q) && q.pat === k));
+      if (ok.length) p.pat = pick(ok);
+    }
+    return true;
+  }
+
+  function make() {
+    for (let i = 0; i < 400; i++) {
+      const ps = cut();
+      if (ps && dye(ps)) return ps;
+    }
+    return null;
+  }
+
+  function draw(ps) {
+    const order = f => [...ps].sort((a, b) => f(a) - f(b));
+    const drop = order(p => -(p.y + p.h));
+    const fit = order(p => Math.hypot(p.x + p.w / 2 - W / 2, p.y + p.h / 2 - H / 2));
+    const mix = order(() => Math.random() - .5);
+    return ps.map((p, n) => {
+      const cx = p.x + p.w / 2, cy = p.y + p.h / 2;
+      const a = Math.atan2(cy - H / 2, cx - W / 2), q = rnd(230, 320);
+      const [sx, sy] = [[p.x, -210, 0], [W - p.x - p.w, 210, 0], [p.y, 0, -150], [H - p.y - p.h, 0, 130]]
+        .sort((m, o) => m[0] - o[0] || Math.random() - .5)[0].slice(1);
+      const v = {
+        x: Math.round(Math.cos(a) * q) + 'px', y: Math.round(Math.sin(a) * q) + 'px',
+        r: (n % 2 ? -1 : 1) * rnd(14, 40) + 'deg', d: mix.indexOf(p) * 70 + 'ms',
+        td: drop.indexOf(p) * 170 + 'ms', tx: (n % 2 ? -28 : 28) + 'px', ty: -(p.y + p.h + 60) + 'px', tr: (n % 2 ? 90 : -90) + 'deg',
+        sd: fit.indexOf(p) * 130 + 'ms', sx: sx + 'px', sy: sy + 'px'
+      };
+      const box = `x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}"`;
+      const light = 'kdg'.includes(p.color) ? '-l' : '';
+      const s = Math.min(p.w / 136, p.h / 112) * 1.22;
+      return `<g class="pc" style="${Object.entries(v).map(([k, t]) => `--${k}:${t}`).join(';')}">` +
+        `<rect ${box} fill="${COLORS[p.color]}"/>` +
+        (p.pat ? `<rect class="on" ${box} fill="url(#p-${p.pat}${light})"/>` : '') +
+        (p.cloud ? `<g class="cloud"><g transform="translate(${(cx - 45.9 * s).toFixed(1)} ${(cy - 37.7 * s).toFixed(1)}) scale(${s.toFixed(3)})" style="stroke-width:${(2.8 / s).toFixed(2)}">${cloud}</g></g>` : '') +
+        `<rect class="st" ${box}/></g>`;
+    }).join('');
+  }
+
+  let busy = false;
+  btn.addEventListener('click', async () => {
+    if (busy) return;
+    const ps = make();
+    if (!ps) return;
+    busy = true;
+    const old = [...svg.querySelectorAll('.pc')];
+    if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
+      // いまの布をほどく
+      await Promise.all(old.map(g => g.animate(
+        { transform: `translate(calc(var(--x)*.22),calc(var(--y)*.14)) rotate(calc(var(--r)*.5))`, opacity: 0 },
+        { duration: 300, easing: 'ease-in', fill: 'forwards' }).finished)).catch(() => {});
+    }
+    old.forEach(g => g.remove());
+    pickMotion();
+    svg.insertAdjacentHTML('beforeend', draw(ps));
+    busy = false;
+  });
+})();
 </script>
 </body>
 </html>
