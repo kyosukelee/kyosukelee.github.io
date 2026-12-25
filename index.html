@@ -140,6 +140,12 @@ details.more[open] .close-txt{display:inline}
 footer .wrap{display:flex;justify-content:space-between;padding-top:28px;padding-bottom:40px;font-size:12px;color:var(--faint);letter-spacing:.1em}
 
 /* 韓国風:韓紙の白、墨、青花白磁の青、ポジャギ(布を継いだ包み)と伝統文様 */
+.boj{position:relative;width:100%;max-width:340px}
+.kuji{position:absolute;inset:0;pointer-events:none;visibility:hidden;display:grid;align-content:center;justify-items:center;padding:26px;text-align:center;color:#F7F9FC}
+.kuji.open{visibility:visible}.kuji.dark{color:#12294A}
+.kuji::before{content:"";position:absolute;inset:9px;border:1.5px dashed currentColor;opacity:.5}
+.kuji p{margin:0}.kuji .rank{font-size:40px;font-weight:600;letter-spacing:.18em;margin-right:-.18em;line-height:1.3}
+.kuji .rank + .word{margin-top:12px}.kuji .word{font-size:14.5px;line-height:1.85;text-wrap:balance;word-break:auto-phrase}
 .bojagi-btn{display:block;width:100%;max-width:340px;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .bojagi pattern{fill:none;stroke-width:2;stroke-linecap:square;stroke-linejoin:miter}
 .bojagi .inkp{stroke:#1F4A80}.bojagi .lightp{stroke:#DCE8F5}
@@ -240,7 +246,7 @@ pickMotion();
       <div>
         <h1>現場の困りごとを、<br>小さな仕組みで。</h1>
       </div>
-      <button type="button" class="bojagi-btn" aria-label="布の組み合わせを変える"><svg class="bojagi" viewBox="0 0 320 240" aria-hidden="true"><defs><pattern id="p-aja" class="inkp" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M12 12H28V28H12ZM20 0V12M20 28V40M0 20H12M28 20H40M0 8H8V0M32 0V8H40M0 32H8V40M32 40V32H40"/></pattern><pattern id="p-aja-l" class="lightp" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M12 12H28V28H12ZM20 0V12M20 28V40M0 20H12M28 20H40M0 8H8V0M32 0V8H40M0 32H8V40M32 40V32H40"/></pattern><pattern id="p-bit" class="inkp" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M0 0L26 26M26 0L0 26"/><path class="f" d="M13 8.5L17.5 13L13 17.5L8.5 13Z"/></pattern><pattern id="p-bit-l" class="lightp" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M0 0L26 26M26 0L0 26"/><path class="f" d="M13 8.5L17.5 13L13 17.5L8.5 13Z"/></pattern><pattern id="p-noe" class="inkp" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M3 25V3H25V21H9V9H19V15H14"/></pattern><pattern id="p-noe-l" class="lightp" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M3 25V3H25V21H9V9H19V15H14"/></pattern></defs><g class="pc" style="--x:-187px;--y:-134px;--r:14deg;--d:0ms;--td:1360ms;--tx:28px;--ty:-156px;--tr:-90deg;--sd:780ms;--sx:-210px;--sy:0px"><rect x="0" y="0" width="120" height="96" fill="#12294A"/><rect class="on" x="0" y="0" width="120" height="96" fill="url(#p-aja-l)"/><rect class="st" x="0" y="0" width="120" height="96"/></g><g class="pc" style="--x:45px;--y:-297px;--r:-17deg;--d:210ms;--td:1530ms;--tx:-28px;--ty:-104px;--tr:90deg;--sd:520ms;--sx:0px;--sy:-150px"><rect x="120" y="0" width="110" height="44" fill="#8198B0"/><rect class="st" x="120" y="0" width="110" height="44"/></g><g class="pc" style="--x:234px;--y:-114px;--r:20deg;--d:70ms;--td:1190ms;--tx:28px;--ty:-188px;--tr:-90deg;--sd:910ms;--sx:210px;--sy:0px"><rect x="230" y="0" width="90" height="128" fill="#3B4654"/><rect class="on" x="230" y="0" width="90" height="128" fill="url(#p-bit-l)"/><rect class="st" x="230" y="0" width="90" height="128"/></g><g class="pc" style="--x:129px;--y:-293px;--r:-23deg;--d:350ms;--td:1020ms;--tx:-28px;--ty:-188px;--tr:90deg;--sd:0ms;--sx:0px;--sy:-150px"><rect x="120" y="44" width="110" height="84" fill="#24507F"/><rect class="on" x="120" y="44" width="110" height="84" fill="url(#p-noe-l)"/><rect class="st" x="120" y="44" width="110" height="84"/></g><g class="pc" style="--x:-262px;--y:98px;--r:26deg;--d:140ms;--td:170ms;--tx:28px;--ty:-300px;--tr:-90deg;--sd:1040ms;--sx:-210px;--sy:0px"><rect x="0" y="96" width="64" height="144" fill="#24507F"/><rect class="st" x="0" y="96" width="64" height="144"/></g><g class="pc" style="--x:-236px;--y:42px;--r:-29deg;--d:490ms;--td:850ms;--tx:-28px;--ty:-228px;--tr:90deg;--sd:260ms;--sx:-210px;--sy:0px"><rect x="64" y="96" width="56" height="72" fill="#E6E9EC"/><rect class="on" x="64" y="96" width="56" height="72" fill="url(#p-noe)"/><rect class="st" x="64" y="96" width="56" height="72"/></g><g class="pc" style="--x:124px;--y:284px;--r:32deg;--d:630ms;--td:0ms;--tx:28px;--ty:-300px;--tr:-90deg;--sd:130ms;--sx:0px;--sy:130px"><rect x="120" y="128" width="136" height="112" fill="#12294A"/><g class="cloud"><g transform="translate(132 138) scale(1.22)" style="stroke-width:2.30"><path pathLength="1" d="M3 58C13 59 16 51 23 47A12 12 0 0 1 34 27A18 18 0 0 1 67 20A16 16 0 0 1 88 44A10.5 10.5 0 0 1 75 60A14 14 0 0 1 50 61A11 11 0 0 1 31 58C22 63 11 63 3 58"/><path pathLength="1" d="M67 20A10.5 10.5 0 0 1 46.7 25.4A6.8 6.8 0 0 1 59.9 21.9"/><path pathLength="1" d="M34 27A7.6 7.6 0 0 1 25.3 39.5A4.8 4.8 0 0 1 30.8 31.6"/><path pathLength="1" d="M88 44A7 7 0 0 1 78.8 33.4A4.4 4.4 0 0 1 84.6 40.1"/><path pathLength="1" d="M50 61A7.8 7.8 0 0 1 63.9 53.9A5 5 0 0 1 55.0 58.5"/></g></g><rect class="st" x="120" y="128" width="136" height="112"/></g><g class="pc" style="--x:262px;--y:65px;--r:-35deg;--d:280ms;--td:680ms;--tx:-28px;--ty:-236px;--tr:90deg;--sd:390ms;--sx:210px;--sy:0px"><rect x="256" y="128" width="64" height="48" fill="#7C3A2E"/><rect class="st" x="256" y="128" width="64" height="48"/></g><g class="pc" style="--x:190px;--y:130px;--r:38deg;--d:420ms;--td:340ms;--tx:28px;--ty:-300px;--tr:-90deg;--sd:1170ms;--sx:0px;--sy:130px"><rect x="256" y="176" width="64" height="64" fill="#E6E9EC"/><rect class="on" x="256" y="176" width="64" height="64" fill="url(#p-bit)"/><rect class="st" x="256" y="176" width="64" height="64"/></g><g class="pc" style="--x:-189px;--y:233px;--r:-41deg;--d:560ms;--td:510ms;--tx:-28px;--ty:-300px;--tr:90deg;--sd:650ms;--sx:0px;--sy:130px"><rect x="64" y="168" width="56" height="72" fill="#3B4654"/><rect class="st" x="64" y="168" width="56" height="72"/></g></svg></button>
+      <div class="boj"><button type="button" class="bojagi-btn" aria-label="布を組み替える・おみくじを引く"><svg class="bojagi" viewBox="0 0 320 240" aria-hidden="true"><defs><pattern id="p-aja" class="inkp" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M12 12H28V28H12ZM20 0V12M20 28V40M0 20H12M28 20H40M0 8H8V0M32 0V8H40M0 32H8V40M32 40V32H40"/></pattern><pattern id="p-aja-l" class="lightp" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M12 12H28V28H12ZM20 0V12M20 28V40M0 20H12M28 20H40M0 8H8V0M32 0V8H40M0 32H8V40M32 40V32H40"/></pattern><pattern id="p-bit" class="inkp" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M0 0L26 26M26 0L0 26"/><path class="f" d="M13 8.5L17.5 13L13 17.5L8.5 13Z"/></pattern><pattern id="p-bit-l" class="lightp" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M0 0L26 26M26 0L0 26"/><path class="f" d="M13 8.5L17.5 13L13 17.5L8.5 13Z"/></pattern><pattern id="p-noe" class="inkp" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M3 25V3H25V21H9V9H19V15H14"/></pattern><pattern id="p-noe-l" class="lightp" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M3 25V3H25V21H9V9H19V15H14"/></pattern></defs><g class="pc" style="--x:-187px;--y:-134px;--r:14deg;--d:0ms;--td:1360ms;--tx:28px;--ty:-156px;--tr:-90deg;--sd:780ms;--sx:-210px;--sy:0px"><rect x="0" y="0" width="120" height="96" fill="#12294A"/><rect class="on" x="0" y="0" width="120" height="96" fill="url(#p-aja-l)"/><rect class="st" x="0" y="0" width="120" height="96"/></g><g class="pc" style="--x:45px;--y:-297px;--r:-17deg;--d:210ms;--td:1530ms;--tx:-28px;--ty:-104px;--tr:90deg;--sd:520ms;--sx:0px;--sy:-150px"><rect x="120" y="0" width="110" height="44" fill="#8198B0"/><rect class="st" x="120" y="0" width="110" height="44"/></g><g class="pc" style="--x:234px;--y:-114px;--r:20deg;--d:70ms;--td:1190ms;--tx:28px;--ty:-188px;--tr:-90deg;--sd:910ms;--sx:210px;--sy:0px"><rect x="230" y="0" width="90" height="128" fill="#3B4654"/><rect class="on" x="230" y="0" width="90" height="128" fill="url(#p-bit-l)"/><rect class="st" x="230" y="0" width="90" height="128"/></g><g class="pc" style="--x:129px;--y:-293px;--r:-23deg;--d:350ms;--td:1020ms;--tx:-28px;--ty:-188px;--tr:90deg;--sd:0ms;--sx:0px;--sy:-150px"><rect x="120" y="44" width="110" height="84" fill="#24507F"/><rect class="on" x="120" y="44" width="110" height="84" fill="url(#p-noe-l)"/><rect class="st" x="120" y="44" width="110" height="84"/></g><g class="pc" style="--x:-262px;--y:98px;--r:26deg;--d:140ms;--td:170ms;--tx:28px;--ty:-300px;--tr:-90deg;--sd:1040ms;--sx:-210px;--sy:0px"><rect x="0" y="96" width="64" height="144" fill="#24507F"/><rect class="st" x="0" y="96" width="64" height="144"/></g><g class="pc" style="--x:-236px;--y:42px;--r:-29deg;--d:490ms;--td:850ms;--tx:-28px;--ty:-228px;--tr:90deg;--sd:260ms;--sx:-210px;--sy:0px"><rect x="64" y="96" width="56" height="72" fill="#E6E9EC"/><rect class="on" x="64" y="96" width="56" height="72" fill="url(#p-noe)"/><rect class="st" x="64" y="96" width="56" height="72"/></g><g class="pc" style="--x:124px;--y:284px;--r:32deg;--d:630ms;--td:0ms;--tx:28px;--ty:-300px;--tr:-90deg;--sd:130ms;--sx:0px;--sy:130px"><rect x="120" y="128" width="136" height="112" fill="#12294A"/><g class="cloud"><g transform="translate(132 138) scale(1.22)" style="stroke-width:2.30"><path pathLength="1" d="M3 58C13 59 16 51 23 47A12 12 0 0 1 34 27A18 18 0 0 1 67 20A16 16 0 0 1 88 44A10.5 10.5 0 0 1 75 60A14 14 0 0 1 50 61A11 11 0 0 1 31 58C22 63 11 63 3 58"/><path pathLength="1" d="M67 20A10.5 10.5 0 0 1 46.7 25.4A6.8 6.8 0 0 1 59.9 21.9"/><path pathLength="1" d="M34 27A7.6 7.6 0 0 1 25.3 39.5A4.8 4.8 0 0 1 30.8 31.6"/><path pathLength="1" d="M88 44A7 7 0 0 1 78.8 33.4A4.4 4.4 0 0 1 84.6 40.1"/><path pathLength="1" d="M50 61A7.8 7.8 0 0 1 63.9 53.9A5 5 0 0 1 55.0 58.5"/></g></g><rect class="st" x="120" y="128" width="136" height="112"/></g><g class="pc" style="--x:262px;--y:65px;--r:-35deg;--d:280ms;--td:680ms;--tx:-28px;--ty:-236px;--tr:90deg;--sd:390ms;--sx:210px;--sy:0px"><rect x="256" y="128" width="64" height="48" fill="#7C3A2E"/><rect class="st" x="256" y="128" width="64" height="48"/></g><g class="pc" style="--x:190px;--y:130px;--r:38deg;--d:420ms;--td:340ms;--tx:28px;--ty:-300px;--tr:-90deg;--sd:1170ms;--sx:0px;--sy:130px"><rect x="256" y="176" width="64" height="64" fill="#E6E9EC"/><rect class="on" x="256" y="176" width="64" height="64" fill="url(#p-bit)"/><rect class="st" x="256" y="176" width="64" height="64"/></g><g class="pc" style="--x:-189px;--y:233px;--r:-41deg;--d:560ms;--td:510ms;--tx:-28px;--ty:-300px;--tr:90deg;--sd:650ms;--sx:0px;--sy:130px"><rect x="64" y="168" width="56" height="72" fill="#3B4654"/><rect class="st" x="64" y="168" width="56" height="72"/></g></svg></button><div class="kuji" aria-live="polite"></div></div>
     </div>
   </div>
 
@@ -973,7 +979,8 @@ document.querySelectorAll('.delta .draw').forEach(p => {
   p.style.setProperty('--len', Math.ceil(p.getTotalLength ? p.getTotalLength() : 800));
 });
 
-/* ポジャギをタップすると、布の形・色・文様を組み替える。雲の布は必ず1枚入れる */
+/* ポジャギをタップすると、布の形・色・文様を組み替える。雲の布は必ず1枚入れる。
+   組み替えたあとに布をタップすると、その布が広がっておみくじになる */
 (() => {
   const btn = document.querySelector('.bojagi-btn');
   const svg = btn.querySelector('.bojagi');
@@ -1064,14 +1071,61 @@ document.querySelectorAll('.delta .draw').forEach(p => {
     }).join('');
   }
 
+  /* おみくじ:[結果, 出やすさ, ことば] 凶は入れない。雲の布は必ず大吉 */
+  const KUJI = [
+    ['大吉', 2, ['ここで運を使い切りました。続きは自力でどうぞ。', '何をやってもうまくいく日です。やれば、の話ですが。', '最高の運勢です。ただし、仕事は減りません。']],
+    ['吉', 3, ['よい知らせが届きます。迷惑メールの中もご確認を。', '探し物が見つかります。別の物を探しているときに。', '傘を持てば晴れ、忘れれば降ります。']],
+    ['中吉', 3, ['大吉と小吉の間です。つまり、いつもどおりです。', '早起きは三文の徳。二度寝の値打ちは調査中です。', '迷ったら、両方やめましょう。だいたい困りません。']],
+    ['小吉', 2, ['小さな幸せが訪れます。小さいので、見落としにご注意を。', '悩みの半分は、寝れば消えます。残りは朝に思い出します。', 'ほどほどの日です。ほどほどが、一番むずかしいのですが。']],
+    ['末吉', 1, ['これから運が開けます。時期は未定です。', '引き直しても結構です。運勢も、そこまで見ていません。']]
+  ];
+  const kuji = document.querySelector('.kuji');
+  const calm = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
+  let now = null, since = 0, lastWord = '', from = '';
+
+  function fortune(p) {
+    const lot = p.cloud ? KUJI[0] : pick(KUJI.flatMap(k => Array(k[1]).fill(k)));
+    const word = pick(lot[2].filter(t => t !== lastWord));
+    lastWord = word;
+    kuji.style.background = COLORS[p.color];
+    kuji.classList.toggle('dark', 'cw'.includes(p.color));
+    // 1文ずつ行を分け、オチはひと呼吸おいて出す
+    kuji.replaceChildren(...[['rank', lot[0]], ...word.match(/[^。]+。/g).map(t => ['word', t])].map(([c, t]) => {
+      const e = document.createElement('p');
+      e.className = c; e.textContent = t;
+      return e;
+    }));
+    kuji.classList.add('open');
+    from = `inset(${p.y / H * 100}% ${(W - p.x - p.w) / W * 100}% ${(H - p.y - p.h) / H * 100}% ${p.x / W * 100}%)`;
+    if (calm()) return;
+    kuji.animate({ clipPath: [from, 'inset(0%)'] }, { duration: 520, easing: 'cubic-bezier(.2,.75,.2,1)' });
+    [...kuji.children].forEach((e, i) => e.animate({ opacity: [0, 1] }, { duration: 420, delay: [300, 560, 1350][i] || 1350, fill: 'backwards' }));
+  }
+
+  async function fold() {
+    if (!calm()) await kuji.animate({ clipPath: ['inset(0%)', from], opacity: [1, 1, 0] }, { duration: 260, easing: 'ease-in' }).finished.catch(() => {});
+    kuji.classList.remove('open');
+    kuji.replaceChildren();
+  }
+
   let busy = false;
-  btn.addEventListener('click', async () => {
-    if (busy) return;
+  btn.addEventListener('click', async e => {
+    if (busy || Date.now() - since < 600) return;
+    if (now && !kuji.classList.contains('open')) {
+      // 組み替えたあと:触れた布がおみくじになる(キーボードのときは布を選べないので無作為)
+      const b = svg.getBoundingClientRect();
+      const x = (e.clientX - b.left) / b.width * W, y = (e.clientY - b.top) / b.height * H;
+      const hit = e.detail && now.find(p => x >= p.x && x <= p.x + p.w && y >= p.y && y <= p.y + p.h);
+      since = Date.now();
+      fortune(hit || pick(now));
+      return;
+    }
     const ps = make();
     if (!ps) return;
     busy = true;
+    if (kuji.classList.contains('open')) await fold();
     const old = [...svg.querySelectorAll('.pc')];
-    if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
+    if (!calm()) {
       // いまの布をほどく
       await Promise.all(old.map(g => g.animate(
         { transform: `translate(calc(var(--x)*.22),calc(var(--y)*.14)) rotate(calc(var(--r)*.5))`, opacity: 0 },
@@ -1080,6 +1134,8 @@ document.querySelectorAll('.delta .draw').forEach(p => {
     old.forEach(g => g.remove());
     pickMotion();
     svg.insertAdjacentHTML('beforeend', draw(ps));
+    now = ps;
+    since = Date.now();
     busy = false;
   });
 })();
