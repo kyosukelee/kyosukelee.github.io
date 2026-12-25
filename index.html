@@ -145,7 +145,7 @@ footer .wrap{display:flex;justify-content:space-between;padding-top:28px;padding
 .kuji.open{visibility:visible}.kuji.dark{color:#12294A}
 .kuji::before{content:"";position:absolute;inset:9px;border:1.5px dashed currentColor;opacity:.5}
 .kuji p{margin:0}.kuji .rank{font-size:40px;font-weight:600;letter-spacing:.18em;margin-right:-.18em;line-height:1.3}
-.kuji .rank + .word{margin-top:12px}.kuji .word{font-size:14.5px;line-height:1.85;text-wrap:balance;word-break:auto-phrase}
+.kuji .rank + .word{margin-top:12px}.kuji .word{font-size:14.5px;line-height:1.9;text-wrap:balance;word-break:auto-phrase}.kuji .verse{font-size:16px;letter-spacing:.08em}
 .bojagi-btn{display:block;width:100%;max-width:340px;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .bojagi pattern{fill:none;stroke-width:2;stroke-linecap:square;stroke-linejoin:miter}
 .bojagi .inkp{stroke:#1F4A80}.bojagi .lightp{stroke:#DCE8F5}
@@ -1071,13 +1071,19 @@ document.querySelectorAll('.delta .draw').forEach(p => {
     }).join('');
   }
 
-  /* おみくじ:[結果, 出やすさ, ことば] 凶は入れない。雲の布は必ず大吉 */
+  /* おみくじ:[結果, 出やすさ, 川柳(空白で五・七・五に分ける), ふつうの文(「。」で行を分ける)]
+     川柳とふつうの文は半々で出す。 凶は入れない。雲の布は必ず大吉 */
   const KUJI = [
-    ['大吉', 2, ['ここで運を使い切りました。続きは自力でどうぞ。', '何をやってもうまくいく日です。やれば、の話ですが。', '最高の運勢です。ただし、仕事は減りません。']],
-    ['吉', 3, ['よい知らせが届きます。迷惑メールの中もご確認を。', '探し物が見つかります。別の物を探しているときに。', '傘を持てば晴れ、忘れれば降ります。']],
-    ['中吉', 3, ['大吉と小吉の間です。つまり、いつもどおりです。', '早起きは三文の徳。二度寝の値打ちは調査中です。', '迷ったら、両方やめましょう。だいたい困りません。']],
-    ['小吉', 2, ['小さな幸せが訪れます。小さいので、見落としにご注意を。', '悩みの半分は、寝れば消えます。残りは朝に思い出します。', 'ほどほどの日です。ほどほどが、一番むずかしいのですが。']],
-    ['末吉', 1, ['これから運が開けます。時期は未定です。', '引き直しても結構です。運勢も、そこまで見ていません。']]
+    ['大吉', 2, ['大吉で 運を使って あと普通', 'ツイてる日 家から出ずに 日が暮れる'],
+      ['何をやってもうまくいく日です。やれば、の話ですが。', '最高の運勢です。ただし、仕事は減りません。', '思いがけない、うれしい知らせが届きます。']],
+    ['吉', 3, ['探し物 あきらめたころ 顔を出す', '傘持てば 晴れて忘れて 買い直す', 'パスワード 変えた自分に 拒まれる', '値上げ前 買いだめしたら 値下げされ', 'ポイントを ためるつもりで 金が減る'],
+      ['よい知らせが届きます。迷惑メールの中もご確認を。', '探し物が見つかります。別の物を探しているときに。', '寄り道した先に、よい出会いがあります。']],
+    ['中吉', 3, ['早起きを した日に限り 予定なし', '会議後に 本音飛び交う 帰り道', '電子化を 進める案を 紙で出す', '結論は 次の会議で 決めましょう'],
+      ['大吉と小吉の間です。つまり、いつもどおりです。', '早起きは三文の徳。二度寝の値打ちは調査中です。', '迷ったら、両方やめましょう。だいたい困りません。', 'おいしいものを食べると、運が上向きます。']],
+    ['小吉', 2, ['名を呼ばれ 笑顔で返し 誰だっけ', '片づけて 出てきた漫画 読みふける', 'スマホ手に スマホどこだと 部屋めぐり', 'ミュートです 熱弁のあと 教えられ'],
+      ['小さな幸せが訪れます。小さいので、見落としにご注意を。', '悩みの半分は、寝れば消えます。残りは朝に思い出します。', 'ほどほどの日です。ほどほどが、一番むずかしいのですが。', '温かいお茶を一杯。よい考えが浮かびます。']],
+    ['末吉', 1, ['おみくじを 引き直すほど 暇がある', 'AIに 敬語で頼む 気の弱さ', '末吉は 伸びしろだけが 自慢です'],
+      ['これから運が開けます。時期は未定です。', '引き直しても結構です。運勢も、そこまで見ていません。', '今日は早めに休むと、明日がよい日になります。']]
   ];
   const kuji = document.querySelector('.kuji');
   const calm = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -1085,12 +1091,13 @@ document.querySelectorAll('.delta .draw').forEach(p => {
 
   function fortune(p) {
     const lot = p.cloud ? KUJI[0] : pick(KUJI.flatMap(k => Array(k[1]).fill(k)));
-    const word = pick(lot[2].filter(t => t !== lastWord));
+    const verse = Math.random() < .5;
+    const word = pick(lot[verse ? 2 : 3].filter(t => t !== lastWord));
     lastWord = word;
     kuji.style.background = COLORS[p.color];
     kuji.classList.toggle('dark', 'cw'.includes(p.color));
-    // 1文ずつ行を分け、オチはひと呼吸おいて出す
-    kuji.replaceChildren(...[['rank', lot[0]], ...word.match(/[^。]+。/g).map(t => ['word', t])].map(([c, t]) => {
+    // 1行ずつ出し、最後の行はひと呼吸おく
+    kuji.replaceChildren(...[['rank', lot[0]], ...(verse ? word.split(' ') : word.match(/[^。]+。/g)).map(t => [verse ? 'word verse' : 'word', t])].map(([c, t]) => {
       const e = document.createElement('p');
       e.className = c; e.textContent = t;
       return e;
@@ -1099,7 +1106,7 @@ document.querySelectorAll('.delta .draw').forEach(p => {
     from = `inset(${p.y / H * 100}% ${(W - p.x - p.w) / W * 100}% ${(H - p.y - p.h) / H * 100}% ${p.x / W * 100}%)`;
     if (calm()) return;
     kuji.animate({ clipPath: [from, 'inset(0%)'] }, { duration: 520, easing: 'cubic-bezier(.2,.75,.2,1)' });
-    [...kuji.children].forEach((e, i) => e.animate({ opacity: [0, 1] }, { duration: 420, delay: [300, 560, 1350][i] || 1350, fill: 'backwards' }));
+    [...kuji.children].forEach((e, i) => e.animate({ opacity: [0, 1] }, { duration: 420, delay: (verse ? [300, 560, 1050, 1850] : [300, 560, 1350])[i], fill: 'backwards' }));
   }
 
   async function fold() {
