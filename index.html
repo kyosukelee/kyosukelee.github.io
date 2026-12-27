@@ -157,6 +157,64 @@ footer .wrap{display:flex;justify-content:space-between;padding-top:28px;padding
 .kuji::before{content:"";position:absolute;inset:9px;border:1.5px dashed currentColor;opacity:.5}
 .kuji p{margin:0}.kuji .count{font-size:13px;opacity:.85}.kuji .rank{font-size:36px;font-weight:600;letter-spacing:.18em;margin-right:-.18em;line-height:1.3}
 .kuji .rank + .word{margin-top:6px}
+/* 大凶との指スマ */
+.duel{--navy:#12294A;--blue:#24507F;--red:#7C3A2E;position:absolute;inset:0;isolation:isolate;display:none;line-height:1.8;grid-template:minmax(0,26fr) minmax(0,46fr) minmax(0,28fr)/1fr 1fr;gap:3px;overflow:hidden;color:var(--navy)}
+.duel>*{position:relative}
+.duel>:not(.end)::before{content:"";position:absolute;inset:4px;border:1.2px dashed currentColor;opacity:.22;pointer-events:none}
+.duel .top{grid-column:1/-1;background:#E6E9EC;display:grid;align-content:center;padding:0 16px;text-align:center;line-height:1.3}
+.duel .top .small{font-size:12px;min-height:1.3em;color:#33465E}
+.duel .top .big{font-size:20px;font-weight:600;letter-spacing:.03em}
+.duel .top.cpu{text-align:left;color:var(--red)}
+.duel .top.me{text-align:right;color:var(--blue)}
+.duel .top.voice .big{font-size:28px;line-height:1.1}
+.duel .side{display:flex;justify-content:center;align-items:end;gap:6%;padding:0 6px 9px;transition:background .3s}
+.duel .side.cpu{background:#EFE3DF}
+.duel .side.me{background:#DFE8F2}
+.duel .side.cpu.on{background:#DDBDB4}
+.duel .side.me.on{background:#B7CCE3}
+.duel .hand{position:relative;width:42%;max-width:64px;aspect-ratio:74/82;padding:0;border:0;background:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.duel button.hand{cursor:pointer}
+.duel button.hand::after{content:"";position:absolute;inset:-10px -4px -9px}
+.duel .hand svg{display:block;width:100%;height:100%;overflow:visible;transition:transform .4s cubic-bezier(.5,0,.7,.4),opacity .4s}
+.duel .thumb{transform-box:view-box;transform-origin:25px 45px;transform:rotate(74deg);transition:transform .17s cubic-bezier(.2,1.7,.4,1)}
+.duel .hand.up .thumb{transform:none}
+.duel .hand:nth-of-type(2n) svg{scale:-1 1}
+.duel .side::after{content:attr(data-name);position:absolute;top:8px;left:0;right:0;text-align:center;font-size:11.5px;font-weight:600;letter-spacing:.08em;opacity:.8}
+.duel .side.cpu::after{color:var(--red)}
+.duel .side.me::after{color:var(--navy)}
+.duel .hand.out svg{transform:translateY(90%);opacity:0}
+.duel .hand.out{pointer-events:none}
+.duel .hand.out::before{content:"";position:absolute;left:4%;right:4%;bottom:2%;height:52%;border:1.5px dashed currentColor;border-radius:14px;opacity:.35}
+.duel .hand i{position:absolute;left:56%;top:10%;width:19px;height:19px;border-radius:50%;background:#F7F9FC;color:var(--navy);font-style:normal;font-size:12.5px;font-weight:700;display:grid;place-content:center;line-height:1;text-align:center;animation:duel-pop .22s cubic-bezier(.2,1.8,.4,1);z-index:1}
+.duel .hand:nth-of-type(2n) i{left:auto;right:56%}
+@keyframes duel-pop{from{transform:scale(0)}}
+.duel .pump{animation:duel-pump .3s ease-in-out 2}
+@keyframes duel-pump{50%{transform:translateY(-8px)}}
+.duel .nudge .hand:not(.out) svg{animation:duel-nudge 1.5s ease-in-out infinite}
+@keyframes duel-nudge{0%,60%,100%{transform:none}72%{transform:translateY(-5px)}84%{transform:translateY(1px)}}
+.duel .hurt{animation:duel-hurt .4s}
+@keyframes duel-hurt{20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+.duel .calls{grid-column:1/-1;background:#E6E9EC;display:flex;justify-content:center;align-items:center;gap:6px;padding:0 8px}
+.duel .calls button,.duel .again{height:44px;border:0;border-radius:3px;background:var(--navy);color:#fff;font:inherit;font-size:18px;font-weight:600;line-height:1;cursor:pointer;touch-action:manipulation;transition:opacity .2s,transform .1s}
+.duel .calls button{flex:0 1 54px;min-width:0;padding:0}
+.duel .calls button.wide{flex:0 1 220px;font-size:16px;letter-spacing:.06em}
+.duel .again{padding:0 22px;font-size:14px;height:42px}
+.duel .calls button:active,.duel .again:active{transform:scale(.95)}
+.duel .calls button:disabled{opacity:.16;cursor:default}
+.duel .calls button.said{opacity:1;background:var(--blue)}
+.duel button:focus-visible{outline:2px solid #A65F4F;outline-offset:2px}
+.duel .end{position:absolute!important;inset:0;display:none;place-content:center;justify-items:center;text-align:center;background:var(--blue);color:#F7F9FC;z-index:2}
+.duel .end.on{display:grid;animation:duel-open .5s cubic-bezier(.2,.75,.2,1)}
+.duel .end.lose{background:var(--red)}
+.duel .end::before{content:"";position:absolute;inset:9px;border:1.5px dashed currentColor;opacity:.5;pointer-events:none}
+.duel .end p{margin:0}
+.duel .end .c{font-size:13px;opacity:.9;line-height:1.5}
+.duel .end .r{font-size:34px;font-weight:600;letter-spacing:.16em;margin-right:-.16em;line-height:1.35}
+.duel .end .w{font-size:14px;white-space:pre-line;line-height:1.7}
+.duel .again{margin-top:10px;background:#F7F9FC;color:var(--navy)}
+@keyframes duel-open{from{clip-path:inset(50%)}}
+.duel.on{display:grid}.duel.over{pointer-events:none}.duel.over .again{pointer-events:auto}
+@media(prefers-reduced-motion:reduce){.duel *{animation:none!important;transition:none!important}}
 .fire{position:absolute;pointer-events:none;max-width:none}
 .fight{margin-top:12px;pointer-events:auto;position:relative}
 .fight button{height:40px;padding:0 18px;border:0;border-radius:3px;background:#F7F9FC;color:#12294A;font:inherit;font-size:13.5px;font-weight:600;line-height:1;cursor:pointer;white-space:nowrap}
@@ -262,7 +320,7 @@ pickMotion();
       <div>
         <h1>現場の困りごとを、<br>小さな仕組みで。</h1>
       </div>
-      <div class="boj"><button type="button" class="bojagi-btn" aria-label="布を組み替える・おみくじを引く"><svg class="bojagi" viewBox="0 0 320 240" aria-hidden="true"><defs><pattern id="p-aja" class="inkp" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M12 12H28V28H12ZM20 0V12M20 28V40M0 20H12M28 20H40M0 8H8V0M32 0V8H40M0 32H8V40M32 40V32H40"/></pattern><pattern id="p-aja-l" class="lightp" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M12 12H28V28H12ZM20 0V12M20 28V40M0 20H12M28 20H40M0 8H8V0M32 0V8H40M0 32H8V40M32 40V32H40"/></pattern><pattern id="p-bit" class="inkp" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M0 0L26 26M26 0L0 26"/><path class="f" d="M13 8.5L17.5 13L13 17.5L8.5 13Z"/></pattern><pattern id="p-bit-l" class="lightp" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M0 0L26 26M26 0L0 26"/><path class="f" d="M13 8.5L17.5 13L13 17.5L8.5 13Z"/></pattern><pattern id="p-noe" class="inkp" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M3 25V3H25V21H9V9H19V15H14"/></pattern><pattern id="p-noe-l" class="lightp" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M3 25V3H25V21H9V9H19V15H14"/></pattern></defs><g class="pc" style="--x:-187px;--y:-134px;--r:14deg;--d:0ms;--td:1360ms;--tx:28px;--ty:-156px;--tr:-90deg;--sd:780ms;--sx:-210px;--sy:0px"><rect x="0" y="0" width="120" height="96" fill="#12294A"/><rect class="on" x="0" y="0" width="120" height="96" fill="url(#p-aja-l)"/><rect class="st" x="0" y="0" width="120" height="96"/></g><g class="pc" style="--x:45px;--y:-297px;--r:-17deg;--d:210ms;--td:1530ms;--tx:-28px;--ty:-104px;--tr:90deg;--sd:520ms;--sx:0px;--sy:-150px"><rect x="120" y="0" width="110" height="44" fill="#8198B0"/><rect class="st" x="120" y="0" width="110" height="44"/></g><g class="pc" style="--x:234px;--y:-114px;--r:20deg;--d:70ms;--td:1190ms;--tx:28px;--ty:-188px;--tr:-90deg;--sd:910ms;--sx:210px;--sy:0px"><rect x="230" y="0" width="90" height="128" fill="#3B4654"/><rect class="on" x="230" y="0" width="90" height="128" fill="url(#p-bit-l)"/><rect class="st" x="230" y="0" width="90" height="128"/></g><g class="pc" style="--x:129px;--y:-293px;--r:-23deg;--d:350ms;--td:1020ms;--tx:-28px;--ty:-188px;--tr:90deg;--sd:0ms;--sx:0px;--sy:-150px"><rect x="120" y="44" width="110" height="84" fill="#24507F"/><rect class="on" x="120" y="44" width="110" height="84" fill="url(#p-noe-l)"/><rect class="st" x="120" y="44" width="110" height="84"/></g><g class="pc" style="--x:-262px;--y:98px;--r:26deg;--d:140ms;--td:170ms;--tx:28px;--ty:-300px;--tr:-90deg;--sd:1040ms;--sx:-210px;--sy:0px"><rect x="0" y="96" width="64" height="144" fill="#24507F"/><rect class="st" x="0" y="96" width="64" height="144"/></g><g class="pc" style="--x:-236px;--y:42px;--r:-29deg;--d:490ms;--td:850ms;--tx:-28px;--ty:-228px;--tr:90deg;--sd:260ms;--sx:-210px;--sy:0px"><rect x="64" y="96" width="56" height="72" fill="#E6E9EC"/><rect class="on" x="64" y="96" width="56" height="72" fill="url(#p-noe)"/><rect class="st" x="64" y="96" width="56" height="72"/></g><g class="pc" style="--x:124px;--y:284px;--r:32deg;--d:630ms;--td:0ms;--tx:28px;--ty:-300px;--tr:-90deg;--sd:130ms;--sx:0px;--sy:130px"><rect x="120" y="128" width="136" height="112" fill="#12294A"/><g class="cloud"><g transform="translate(132 138) scale(1.22)" style="stroke-width:2.30"><path pathLength="1" d="M3 58C13 59 16 51 23 47A12 12 0 0 1 34 27A18 18 0 0 1 67 20A16 16 0 0 1 88 44A10.5 10.5 0 0 1 75 60A14 14 0 0 1 50 61A11 11 0 0 1 31 58C22 63 11 63 3 58"/><path pathLength="1" d="M67 20A10.5 10.5 0 0 1 46.7 25.4A6.8 6.8 0 0 1 59.9 21.9"/><path pathLength="1" d="M34 27A7.6 7.6 0 0 1 25.3 39.5A4.8 4.8 0 0 1 30.8 31.6"/><path pathLength="1" d="M88 44A7 7 0 0 1 78.8 33.4A4.4 4.4 0 0 1 84.6 40.1"/><path pathLength="1" d="M50 61A7.8 7.8 0 0 1 63.9 53.9A5 5 0 0 1 55.0 58.5"/></g></g><rect class="st" x="120" y="128" width="136" height="112"/></g><g class="pc" style="--x:262px;--y:65px;--r:-35deg;--d:280ms;--td:680ms;--tx:-28px;--ty:-236px;--tr:90deg;--sd:390ms;--sx:210px;--sy:0px"><rect x="256" y="128" width="64" height="48" fill="#7C3A2E"/><rect class="st" x="256" y="128" width="64" height="48"/></g><g class="pc" style="--x:190px;--y:130px;--r:38deg;--d:420ms;--td:340ms;--tx:28px;--ty:-300px;--tr:-90deg;--sd:1170ms;--sx:0px;--sy:130px"><rect x="256" y="176" width="64" height="64" fill="#E6E9EC"/><rect class="on" x="256" y="176" width="64" height="64" fill="url(#p-bit)"/><rect class="st" x="256" y="176" width="64" height="64"/></g><g class="pc" style="--x:-189px;--y:233px;--r:-41deg;--d:560ms;--td:510ms;--tx:-28px;--ty:-300px;--tr:90deg;--sd:650ms;--sx:0px;--sy:130px"><rect x="64" y="168" width="56" height="72" fill="#3B4654"/><rect class="st" x="64" y="168" width="56" height="72"/></g></svg></button><div class="deck"></div><div class="kuji" aria-live="polite"></div></div>
+      <div class="boj"><button type="button" class="bojagi-btn" aria-label="布を組み替える・おみくじを引く"><svg class="bojagi" viewBox="0 0 320 240" aria-hidden="true"><defs><pattern id="p-aja" class="inkp" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M12 12H28V28H12ZM20 0V12M20 28V40M0 20H12M28 20H40M0 8H8V0M32 0V8H40M0 32H8V40M32 40V32H40"/></pattern><pattern id="p-aja-l" class="lightp" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M12 12H28V28H12ZM20 0V12M20 28V40M0 20H12M28 20H40M0 8H8V0M32 0V8H40M0 32H8V40M32 40V32H40"/></pattern><pattern id="p-bit" class="inkp" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M0 0L26 26M26 0L0 26"/><path class="f" d="M13 8.5L17.5 13L13 17.5L8.5 13Z"/></pattern><pattern id="p-bit-l" class="lightp" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M0 0L26 26M26 0L0 26"/><path class="f" d="M13 8.5L17.5 13L13 17.5L8.5 13Z"/></pattern><pattern id="p-noe" class="inkp" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M3 25V3H25V21H9V9H19V15H14"/></pattern><pattern id="p-noe-l" class="lightp" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M3 25V3H25V21H9V9H19V15H14"/></pattern></defs><g class="pc" style="--x:-187px;--y:-134px;--r:14deg;--d:0ms;--td:1360ms;--tx:28px;--ty:-156px;--tr:-90deg;--sd:780ms;--sx:-210px;--sy:0px"><rect x="0" y="0" width="120" height="96" fill="#12294A"/><rect class="on" x="0" y="0" width="120" height="96" fill="url(#p-aja-l)"/><rect class="st" x="0" y="0" width="120" height="96"/></g><g class="pc" style="--x:45px;--y:-297px;--r:-17deg;--d:210ms;--td:1530ms;--tx:-28px;--ty:-104px;--tr:90deg;--sd:520ms;--sx:0px;--sy:-150px"><rect x="120" y="0" width="110" height="44" fill="#8198B0"/><rect class="st" x="120" y="0" width="110" height="44"/></g><g class="pc" style="--x:234px;--y:-114px;--r:20deg;--d:70ms;--td:1190ms;--tx:28px;--ty:-188px;--tr:-90deg;--sd:910ms;--sx:210px;--sy:0px"><rect x="230" y="0" width="90" height="128" fill="#3B4654"/><rect class="on" x="230" y="0" width="90" height="128" fill="url(#p-bit-l)"/><rect class="st" x="230" y="0" width="90" height="128"/></g><g class="pc" style="--x:129px;--y:-293px;--r:-23deg;--d:350ms;--td:1020ms;--tx:-28px;--ty:-188px;--tr:90deg;--sd:0ms;--sx:0px;--sy:-150px"><rect x="120" y="44" width="110" height="84" fill="#24507F"/><rect class="on" x="120" y="44" width="110" height="84" fill="url(#p-noe-l)"/><rect class="st" x="120" y="44" width="110" height="84"/></g><g class="pc" style="--x:-262px;--y:98px;--r:26deg;--d:140ms;--td:170ms;--tx:28px;--ty:-300px;--tr:-90deg;--sd:1040ms;--sx:-210px;--sy:0px"><rect x="0" y="96" width="64" height="144" fill="#24507F"/><rect class="st" x="0" y="96" width="64" height="144"/></g><g class="pc" style="--x:-236px;--y:42px;--r:-29deg;--d:490ms;--td:850ms;--tx:-28px;--ty:-228px;--tr:90deg;--sd:260ms;--sx:-210px;--sy:0px"><rect x="64" y="96" width="56" height="72" fill="#E6E9EC"/><rect class="on" x="64" y="96" width="56" height="72" fill="url(#p-noe)"/><rect class="st" x="64" y="96" width="56" height="72"/></g><g class="pc" style="--x:124px;--y:284px;--r:32deg;--d:630ms;--td:0ms;--tx:28px;--ty:-300px;--tr:-90deg;--sd:130ms;--sx:0px;--sy:130px"><rect x="120" y="128" width="136" height="112" fill="#12294A"/><g class="cloud"><g transform="translate(132 138) scale(1.22)" style="stroke-width:2.30"><path pathLength="1" d="M3 58C13 59 16 51 23 47A12 12 0 0 1 34 27A18 18 0 0 1 67 20A16 16 0 0 1 88 44A10.5 10.5 0 0 1 75 60A14 14 0 0 1 50 61A11 11 0 0 1 31 58C22 63 11 63 3 58"/><path pathLength="1" d="M67 20A10.5 10.5 0 0 1 46.7 25.4A6.8 6.8 0 0 1 59.9 21.9"/><path pathLength="1" d="M34 27A7.6 7.6 0 0 1 25.3 39.5A4.8 4.8 0 0 1 30.8 31.6"/><path pathLength="1" d="M88 44A7 7 0 0 1 78.8 33.4A4.4 4.4 0 0 1 84.6 40.1"/><path pathLength="1" d="M50 61A7.8 7.8 0 0 1 63.9 53.9A5 5 0 0 1 55.0 58.5"/></g></g><rect class="st" x="120" y="128" width="136" height="112"/></g><g class="pc" style="--x:262px;--y:65px;--r:-35deg;--d:280ms;--td:680ms;--tx:-28px;--ty:-236px;--tr:90deg;--sd:390ms;--sx:210px;--sy:0px"><rect x="256" y="128" width="64" height="48" fill="#7C3A2E"/><rect class="st" x="256" y="128" width="64" height="48"/></g><g class="pc" style="--x:190px;--y:130px;--r:38deg;--d:420ms;--td:340ms;--tx:28px;--ty:-300px;--tr:-90deg;--sd:1170ms;--sx:0px;--sy:130px"><rect x="256" y="176" width="64" height="64" fill="#E6E9EC"/><rect class="on" x="256" y="176" width="64" height="64" fill="url(#p-bit)"/><rect class="st" x="256" y="176" width="64" height="64"/></g><g class="pc" style="--x:-189px;--y:233px;--r:-41deg;--d:560ms;--td:510ms;--tx:-28px;--ty:-300px;--tr:90deg;--sd:650ms;--sx:0px;--sy:130px"><rect x="64" y="168" width="56" height="72" fill="#3B4654"/><rect class="st" x="64" y="168" width="56" height="72"/></g></svg></button><div class="deck"></div><div class="duel"><div class="top" aria-live="polite"><span class="small"></span><span class="big"></span></div><div class="side cpu" data-name="大凶" aria-hidden="true"></div><div class="side me" data-name="あなた"></div><div class="calls"></div><div class="end"></div></div><div class="kuji" aria-live="polite"></div></div>
     </div>
   </div>
 
@@ -997,7 +1055,7 @@ document.querySelectorAll('.delta .draw').forEach(p => {
 
 /* ポジャギの遊び。布に戻るたびに、形・色・文様を組み替える。雲の布は必ず1枚入れる。
    タップすると組み替わり、次に触れた布がおみくじになる。
-   凶と大凶のときだけ、柄合わせ(神経衰弱)で運勢を引き直せる */
+   凶なら柄合わせ(神経衰弱)、大凶なら指スマで、運勢を引き直せる */
 (() => {
   const btn = document.querySelector('.bojagi-btn');
   const svg = btn.querySelector('.bojagi');
@@ -1112,7 +1170,7 @@ document.querySelectorAll('.delta .draw').forEach(p => {
   let now = null, since = 0, lastWord = '', from = '';
 
   let lucky = 0;   // 凶が出ていない回数。3回続いたら、次は凶か大凶
-  function fortune(p, moves, why) {
+  function fortune(p, moves, why, note) {
     const draw = list => pick(list.flatMap(k => Array(k[1]).fill(k)));
     const lot = moves ? KUJI[LIMITS.findIndex(m => moves <= m)]
       : p.cloud ? KUJI[0]
@@ -1125,7 +1183,7 @@ document.querySelectorAll('.delta .draw').forEach(p => {
     kuji.style.background = COLORS[p.color];
     kuji.classList.toggle('dark', 'cw'.includes(p.color));
     // 1行ずつ出し、最後の行はひと呼吸おく
-    kuji.replaceChildren(...[...(moves ? [['count', moves + (why === 'protest' ? '手で、抗議が通りました' : '手で、切り開きました')]] : []), ['rank', lot[0]], ...(verse ? word.split(' ') : word.match(/[^。]+。/g)).map(t => [verse ? 'word verse' : 'word', t])].map(([c, t]) => {
+    kuji.replaceChildren(...[...(moves ? [['count', note || moves + (why === 'protest' ? '手で、抗議が通りました' : '手で、切り開きました')]] : []), ['rank', lot[0]], ...(verse ? word.split(' ') : word.match(/[^。]+。/g)).map(t => [verse ? 'word verse' : 'word', t])].map(([c, t]) => {
       const e = document.createElement('p');
       e.className = c; e.textContent = t;
       return e;
@@ -1246,21 +1304,197 @@ document.querySelectorAll('.delta .draw').forEach(p => {
     old.forEach(g => g.remove());
   }
 
+  /* 指スマ:大凶だけの勝負。合計を当てたら片手を引っ込め、先に両手を引っ込めたほうの勝ち。
+     大凶は、こちらの指を見ずに数を決める */
+  const duel = (() => {
+    const box = document.querySelector('.duel'), $ = s => box.querySelector(s);
+    const rnd = n => Math.floor(Math.random() * (n + 1));
+    const sum = a => a.reduce((x, y) => x + y, 0);
+    const top = $('.top'), small = $('.top .small'), big = $('.top .big'), calls = $('.calls'), end = $('.end');
+    const say = (a, b, c = '') => { top.className = 'top ' + c; small.textContent = a; big.textContent = b; };
+    const pick = a => a[rnd(a.length - 1)];
+    const NAME = { me: 'あなた', cpu: '大凶' };
+    // 当てたとき、当てられたときの大凶のひとこと
+    const TALK = { me: ['いまのは、練習です。', '指が、すべりました。', 'まだ片手があります。'], cpu: ['当然です。', '大凶ですから。', '顔に出ていましたよ。'] };
+    let learned = 0;   // 案内は、最初の2回だけ出す
+
+    // 手:横から見た握りこぶし。4本の指は横に重なり、親指だけが端で起き上がる。袖の色でどちらの手かを示す
+    const SKIN = '#F2CBA8', SHADE = '#DDA57D', LIGHT = '#FBE3CE', LINE = '#A56E4B';
+    // 指ごとに [上端, 太さ, 関節の出っぱり] を変える(人差し指〜小指)
+    const FINGERS = [[37, 11.6, 65.5], [48, 12.2, 69], [59.6, 11, 67], [70, 9.6, 61]];
+    const finger = ([t, w, x]) => {
+      const d = `M36 ${t + .6}C45 ${t - .8} ${x - 11} ${t - 1} ${x - 5} ${t + .6}C${x - .6} ${t + 1.8} ${x + .8} ${t + w * .42} ${x - .4} ${t + w * .7}C${x - 1.6} ${t + w - .4} ${x - 7} ${t + w + .3} ${x - 13} ${t + w - .1}C48 ${t + w - .6} 42 ${t + w} 37 ${t + w - .7}C32.500 ${t + w - 2} 32.500 ${t + 2} 36 ${t + .6}Z`;
+      return `<path d="${d}" fill="${SKIN}"/><path d="M38 ${t + w - 2.2}C48 ${t + w - 1.4} ${x - 10} ${t + w - 1.2} ${x - 3} ${t + w - 3}" fill="none" stroke="${SHADE}" stroke-width="2.6" stroke-linecap="round" opacity=".8"/>` +
+        `<path d="M${x - 9} ${t + 2.6}q4 -.6 6 1.400" fill="none" stroke="${LIGHT}" stroke-width="2" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${LINE}" stroke-width=".95"/>` +
+        `<path d="M${x - 14.500} ${t + 2.2}q-1.200 ${w * .28} -.2 ${w * .5}" fill="none" stroke="${LINE}" stroke-width=".7" stroke-linecap="round" opacity=".45"/>`;
+    };
+    const hand = (c, dark) => `<svg viewBox="0 0 74 82" aria-hidden="true">
+      <path d="M1 51C5 50 9 46 14 43C20 39.500 28 37.500 36 37.500H48V79C40 81 28 81.500 20 79.500C12 77.500 7 75.500 1 75Z" fill="${SKIN}"/>
+      <path d="M3 73C10 74 15 76.500 22 78.500C29 80 36 79.500 41 78.500L38 71C27 75 13 73 3 68Z" fill="${SHADE}" opacity=".6"/>
+      <path d="M1 51C5 50 9 46 14 43M1 75C7 75.500 12 77.500 20 79.500C27 81.200 34 81 40 80" fill="none" stroke="${LINE}" stroke-width=".95" stroke-linecap="round"/>
+      <path d="M4 47.500L-6 48.500C-8 58 -8 69 -5.500 78.500L4.500 78C2.500 68 2.500 57 4 47.500Z" fill="${c}" stroke="${dark}" stroke-width="1.1" stroke-linejoin="round"/>
+      ${FINGERS.map(finger).join('')}
+      <path d="M33 56C31 63 26 67.500 19 69" fill="none" stroke="${LINE}" stroke-width=".85" stroke-linecap="round" opacity=".6"/>
+      <g class="thumb"><path d="M12.500 52C12 44 16 37.500 18.300 30.500C19.600 26 18.700 22 18 17C17.200 11 18 5 23 3C28.600 1.200 33 4.600 33.600 10.500C34.200 17 32.800 21.500 32.700 27C32.600 33 35.300 38 35.200 44.500C35 52 29 58 21 58C16 58 13 56 12.500 52Z" fill="${SKIN}"/>
+        <path d="M30.600 12C31 18 29.600 23 29.700 28C29.800 34 32 39 31.800 45C31.500 50 28 54 23 55" fill="none" stroke="${SHADE}" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+        <path d="M12.500 50C12.500 43.500 16 37.500 18.300 30.500C19.600 26 18.700 22 18 17C17.200 11 18 5 23 3C28.600 1.200 33 4.600 33.600 10.500C34.200 17 32.800 21.500 32.700 27C32.600 33 35.300 38 35.200 44.500C35.100 49 33 53 29.500 55.500" fill="none" stroke="${LINE}" stroke-width=".95" stroke-linecap="round"/>
+        <path d="M21.300 5.200C18.700 7.500 18.200 12 19.300 16.800C21.800 17 23.500 15.500 23.700 12.500C23.900 9.500 23 6.600 21.300 5.200Z" fill="#FBE9DF" stroke="${LINE}" stroke-width=".7"/>
+        <path d="M20.500 25.500q2.500 .9 4.600 -.2M20.300 28q2.300 1 4.200 .1" fill="none" stroke="${LINE}" stroke-width=".7" stroke-linecap="round" opacity=".6"/></g></svg>`;
+
+    let me, cpu, turn, round, busy, touched;   // me / cpu:残っている手(1)と、立てる予定の親指
+    let els;
+
+    function start() {
+      box.className = 'duel on';
+      end.className = 'end'; end.replaceChildren();
+      me = { hands: [1, 1], plan: [0, 0] }; cpu = { hands: [1, 1] };
+      round = 0; turn = 'me'; busy = false;
+      $('.side.cpu').innerHTML = [0, 1].map(() => `<span class="hand">${hand('#7C3A2E', '#4E2018')}</span>`).join('');
+      $('.side.me').innerHTML = ['左', '右'].map(m => `<button type="button" class="hand" aria-label="${m}手の親指を立てる" aria-pressed="false">${hand('#24507F', '#12294A')}</button>`).join('');
+      els = { cpu: [...$('.side.cpu').children], me: [...$('.side.me').children] };
+      els.me.forEach((b, i) => b.addEventListener('click', () => {
+        if (busy) return;
+        me.plan[i] ^= 1;
+        show('me', me.plan);
+        touched = true;
+        guide();
+      }));
+      ask();
+    }
+
+    function show(who, v) {
+      els[who].forEach((e, i) => {
+        e.classList.toggle('up', !!v[i]);
+        if (who === 'me') e.setAttribute('aria-pressed', !!v[i]);
+      });
+    }
+
+    function ask() {
+      busy = false; touched = false;
+      const max = sum(me.hands) + sum(cpu.hands);
+      els.me[0].parentElement.classList.toggle('on', turn === 'me');
+      els.cpu[0].parentElement.classList.toggle('on', turn === 'cpu');
+      calls.replaceChildren(...(turn === 'me'
+        ? Array.from({ length: max + 1 }, (_, n) => button(n, () => go(n), '', `合計${n}と言う`))
+        : [button('いっせーのーで！', () => go(null), 'wide')]));
+      guide();
+    }
+
+    // いま何をすればよいかを上に出し、ありえない数は押せなくする
+    function guide() {
+      const mine = sum(me.plan), first = learned < 2 && !touched;
+      els.me[0].parentElement.classList.toggle('nudge', first);
+      if (turn === 'me') {
+        [...calls.children].forEach((b, n) => { b.disabled = n < mine || n > mine + sum(cpu.hands); });
+        say('あなたの番', first ? '手に触れて、親指を準備' : '親指は、全部で何本？');
+      } else {
+        say('大凶の番', first ? '読まれないように、指を準備' : '準備ができたら、掛け声を');
+      }
+    }
+
+    function button(t, f, c, label) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.textContent = t; b.className = c || '';
+      if (label) b.setAttribute('aria-label', label);
+      b.addEventListener('click', f);
+      return b;
+    }
+
+    async function go(call) {
+      if (busy) return;
+      busy = true; round++;
+      learned++;
+      els.me[0].parentElement.classList.remove('nudge');
+      [...calls.children].forEach((b, n) => { b.disabled = true; b.classList.toggle('said', turn === 'me' && n === call); });
+      // 大凶は、こちらの指を見ずに決める
+      const cp = cpu.hands.map(h => h && rnd(1));
+      if (call === null) call = sum(cp) + rnd(sum(me.hands));
+      const mine = me.plan.map((p, i) => p && me.hands[i]);
+      show('me', [0, 0]); show('cpu', [0, 0]);
+      say('', 'いっせーのー…');
+      [...els.me, ...els.cpu].forEach(e => { if (!e.classList.contains('out')) { const s = e.firstChild; s.classList.remove('pump'); void e.offsetWidth; s.classList.add('pump'); } });
+      await wait(calm() ? 300 : 620);
+      show('me', mine); show('cpu', cp);
+      say(NAME[turn], `「${call}！」`, turn + ' voice');
+      await wait(620);
+      // 立った親指を、左から順に数える
+      const ups = [...els.cpu, ...els.me].filter(e => e.classList.contains('up'));
+      for (const [n, e] of ups.entries()) {
+        const i = document.createElement('i');
+        i.textContent = n + 1;
+        e.append(i);
+        await wait(230);
+      }
+      const total = ups.length, hit = total === call;
+      await wait(ups.length ? 120 : 250);
+      say(`「${call}！」に、親指は${total}本`, hit ? 'あたり！' : 'はずれ', hit ? turn : '');
+      await wait(hit ? 500 : 750);
+      if (hit) {
+        const side = turn === 'me' ? me : cpu, i = side.hands.lastIndexOf(1);
+        side.hands[i] = 0;
+        els[turn][i].classList.add('out');
+        if (turn === 'me') {
+          els.me[i].disabled = true;
+          els.cpu.forEach((e, k) => { if (cpu.hands[k]) { e.classList.add('hurt'); setTimeout(() => e.classList.remove('hurt'), 450); } });
+        }
+        if (!sum(side.hands)) { await wait(600); return finish(turn === 'me'); }
+        say(NAME[turn] + '、あと片手', `大凶「${pick(TALK[turn])}」`);
+        big.style.fontSize = '16px';
+        await wait(1350);
+        big.style.fontSize = '';
+      }
+      box.querySelectorAll('.hand i').forEach(e => e.remove());
+      me.plan = [0, 0];
+      show('me', me.plan); show('cpu', [0, 0]);
+      turn = turn === 'me' ? 'cpu' : 'me';
+      await wait(250);
+      ask();
+    }
+
+    function finish(win) {
+      if (win) return won(round);
+      const p = (c, t) => { const e = document.createElement('p'); e.className = c; e.textContent = t; return e; };
+      const again = button('納得できない！！', e => { btn.inert = true; start(); if (e.detail === 0) els.me[0].focus(); }, 'again');
+      end.replaceChildren(p('c', `${round}回目の勝負で決着`), p('r', '大凶'), p('w', '勝ったのは大凶でした。\nちょっと得意げです。'), again);
+      end.className = 'end on lose';
+      // 再戦しない人は、ボタン以外に触れれば布に戻れる
+      box.classList.add('over');
+      const key = box.contains(document.activeElement);
+      btn.inert = false;
+      since = Date.now();
+      if (key) again.focus({ preventScroll: true });
+    }
+
+    function close() { box.className = 'duel'; }
+    return { box, start, close, on: () => box.classList.contains('on') };
+  })();
+
+  // 大凶に勝ったら、大吉のことばを出す
+  async function won(rounds) {
+    btn.inert = false;
+    if (duel.box.contains(document.activeElement)) btn.focus({ preventScroll: true });
+    since = Date.now();
+    fortune({ x: 160, y: 62, w: 160, h: 110, color: pick(['k', 'd']) }, 1, 'duel', `${rounds}回目の勝負で、大凶に勝ちました`);
+    await wait(calm() ? 0 : 540);
+    duel.close();
+  }
+
   let busy = false;
   async function challenge(why, byKey, great) {
-    // 納得しない人は、凶なら燃やし、大凶なら爆発させて、柄合わせで運勢を引き直す
+    // 納得しない人は、凶なら燃やして柄合わせへ、大凶なら爆発させて指スマの勝負へ進む
     if (busy) return;
     busy = true;
     const k = kuji.getBoundingClientRect(), f = kuji.querySelector('.fight button').getBoundingClientRect();
     svg.querySelectorAll('.pc').forEach(g => g.remove());
-    deal(false, why, true);
-    deck.inert = true;
+    const game = great ? duel.box : deck;
+    if (great) { btn.inert = true; duel.start(); } else deal(false, why, true);
+    game.inert = true;
     await (great ? explode : burn)(f.left - k.left + f.width / 2, f.top - k.top + f.height / 2, k.width, k.height);
     kuji.classList.remove('open');
     kuji.style.clipPath = '';
     kuji.replaceChildren();
-    deck.inert = false;
-    if (byKey) deck.firstChild.focus();
+    game.inert = false;
+    if (byKey) game.querySelector('button').focus();
     since = Date.now();
     busy = false;
   }
@@ -1473,6 +1707,7 @@ document.querySelectorAll('.delta .draw').forEach(p => {
       return;
     }
     busy = true;
+    if (duel.on()) duel.close();
     const ps = make();
     if (kuji.classList.contains('open')) await fold();
     if (ps) {
