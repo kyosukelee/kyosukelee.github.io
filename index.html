@@ -214,6 +214,7 @@ footer .wrap{display:flex;justify-content:space-between;padding-top:28px;padding
 .duel .again{margin-top:10px;background:#F7F9FC;color:var(--navy)}
 @keyframes duel-open{from{clip-path:inset(50%)}}
 .duel.on{display:grid}.duel .shred,.duel .part,.duel .strip{position:absolute;inset:0;pointer-events:none}.duel .shred,.duel .golf{z-index:3}
+.duel .stream{position:absolute;inset:0;z-index:3;pointer-events:none}.duel .stream canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1}
 .duel .archery{position:absolute;inset:0;z-index:3;pointer-events:none}.duel .bow,.duel .arrow{position:absolute;left:0;top:0;overflow:visible}
 .duel .golf{position:absolute;inset:0;pointer-events:none}.duel .golf>*{position:absolute}.duel .golf svg{display:block}
 .duel .paper,.duel .crease{position:absolute;inset:0}.duel .crease{z-index:3}.duel .ball svg{width:100%;height:100%}
@@ -221,10 +222,11 @@ footer .wrap{display:flex;justify-content:space-between;padding-top:28px;padding
 .duel .yard{left:0;right:0;bottom:0;height:28%;display:grid;place-content:center;font-size:17px;font-weight:600;letter-spacing:.06em;color:var(--navy)}
 .duel .machine{position:absolute;left:10%;right:10%;border-radius:4px;background:#3B4654;color:#F7F9FC;display:flex;align-items:center;justify-content:center;gap:7px;font-size:11px;letter-spacing:.12em;line-height:1;border-top:5px solid #1F2B3A;box-shadow:0 3px 0 #1F2B3A}
 .duel .machine b{width:7px;height:7px;border-radius:50%;background:#7FD6A0}.duel .machine.jam b{background:#FF8A5C}
-.duel .scrap{position:absolute;inset:0;z-index:3;background:#F0DDD4;pointer-events:none}.duel .scrap .end::before{inset:9px}.duel.over{pointer-events:none}.duel.over .end.on .ways{pointer-events:auto}
+.duel .iai,.duel .half{position:absolute;inset:0;pointer-events:none}.duel .iai{z-index:3}.duel .gleam,.duel .katana,.duel .glint{position:absolute;left:0;top:0;transform-origin:0 0}.duel .gleam,.duel .katana,.duel .glint{z-index:3}.duel .glint{transform-origin:18px 18px}.duel .iai svg{display:block;overflow:visible}
+.duel.over{pointer-events:none}.duel.over .end.on .ways{pointer-events:auto}
 .duel .no{margin-top:8px!important;font-size:15px;font-weight:600;line-height:1.5}
-.duel .ways{display:flex;gap:6px;margin-top:6px;position:relative}
-.duel .ways button{height:44px;width:58px;padding:0;border:0;border-radius:3px;background:#F7F9FC;color:var(--navy);font:inherit;font-size:13.5px;font-weight:600;line-height:1;cursor:pointer;touch-action:manipulation}
+.duel .ways{display:flex;gap:5px;margin-top:6px;position:relative}
+.duel .ways button{height:44px;width:clamp(45px,14.5vw,52px);padding:0;border:0;border-radius:3px;background:#F7F9FC;color:var(--navy);font:inherit;font-size:13px;font-weight:600;line-height:1;cursor:pointer;touch-action:manipulation}
 .duel .ways button:active{transform:scale(.95)}
 @media(prefers-reduced-motion:reduce){.duel *{animation:none!important;transition:none!important}}
 .duel .fire{z-index:3}
@@ -1331,10 +1333,11 @@ document.querySelectorAll('.delta .draw').forEach(p => {
     const TALK = { me: ['いまのは、練習です。', '指が、すべりました。', 'まだ片手があります。'], cpu: ['当然です。', '大凶ですから。', '顔に出ていましたよ。'] };
     // 負けの札の始末のしかた:[ボタン, 大凶の返事, 返事を見せる時間]
     const WAYS = {
-      rip: ['破く', '受けて立ちます。', 1900],
+      slash: ['斬る', '受けて立ちます。', 4300],
       shred: ['細断', 'お仕事は、大丈夫ですか。', 4300],
       golf: ['打つ', 'ここ、室内です。', 5300],
-      fire: ['燃やす', '火の用心で、お願いします。', 6100]
+      fire: ['燃やす', '火の用心で、お願いします。', 6100],
+      flow: ['流す', '水に流すのですか。', 6400]
     };
     const SOFT = 4;    // 続けて4回目の再戦からは手加減して、ありえない数を言う
     let losses = 0;    // 続けて再戦した回数
@@ -1594,46 +1597,160 @@ document.querySelectorAll('.delta .draw').forEach(p => {
       });
     }
 
-    // 札を cols × rows に破く:まず左右に裂け、次に上下に裂け、ちぎれて舞い落ちる
-    async function rip(fly, cols, rows) {
-      const w = box.clientWidth, h = box.clientHeight, STEP = 7;
-      const line = (len, amp) => {   // ぎざぎざの裂け目
-        const v = Array.from({ length: Math.ceil(len / STEP) + 2 }, (_, i) => (Math.random() - .5) * amp + Math.sin(i / 2.3 + amp) * amp * .35);
-        return p => { const q = Math.max(0, p / STEP), i = Math.floor(q); return v[i] + (v[i + 1] - v[i]) * (q - i); };
+    // 水に流す:ただし水洗トイレ。札を便器に落とし、レバーを「大」に回すと、渦に巻かれて吸い込まれる
+    function flow(fly) {
+      const w = box.clientWidth, h = box.clientHeight, dpr = Math.min(2, devicePixelRatio || 1);
+      const all = document.createElement('div');
+      all.className = 'stream'; all.inert = true; all.setAttribute('aria-hidden', 'true');
+      const cv = document.createElement('canvas'), c = cv.getContext('2d');
+      cv.width = w * dpr; cv.height = h * dpr;
+      c.scale(dpr, dpr);
+      fly.style.animation = 'none';
+      all.append(cv, fly);
+      box.append(all);
+      const clamp = v => Math.min(1, Math.max(0, v)), part = (t, a, b) => { const v = clamp((t - a) / (b - a)); return v * v * (3 - 2 * v); };
+      const X = w * .47, Y0 = h * .27, U = h / 255, Y = 184 * U;   // 水の中心と、寸法の単位
+      const paint = (fill, line, lw) => { if (fill) { c.fillStyle = fill; c.fill(); } if (line) { c.strokeStyle = line; c.lineWidth = lw; c.stroke(); } };
+      const oval = (rx, ry, fill, line, lw, y = Y) => { c.beginPath(); c.ellipse(X, y, rx * U, ry * U, 0, 0, 7); paint(fill, line, lw); };
+      // たまご形:奥が広く、手前がすぼまる(up/down は中心から奥・手前までの長さ)
+      const egg = (rx, up, down, y = Y) => {
+        const a = rx * U, p = up * U, q = down * U;
+        c.beginPath(); c.moveTo(X - a, y);
+        c.bezierCurveTo(X - a, y - p * .62, X - a * .6, y - p, X, y - p);
+        c.bezierCurveTo(X + a * .6, y - p, X + a, y - p * .62, X + a, y);
+        c.bezierCurveTo(X + a, y + q * .5, X + a * .56, y + q, X, y + q);
+        c.bezierCurveTo(X - a * .56, y + q, X - a, y + q * .5, X - a, y);
+        c.closePath();
       };
-      const V = Array.from({ length: cols + 1 }, (_, i) => { const f = line(h, 9), g = line(h, 3); return i % cols ? (y, s) => i / cols * w + f(y) + (s ? 2.4 + g(y) : 0) : () => i / cols * w; });
-      const H = Array.from({ length: rows + 1 }, (_, i) => { const f = line(w, 9), g = line(w, 3); return i % rows ? (x, s) => i / rows * h + f(x) + (s ? 2.4 + g(x) : 0) : () => i / rows * h; });
-      const shape = (c, r, s) => {   // s:ほつれた縁の分だけ、左と上を内側にする
-        const p = [], y0 = r / rows * h, y1 = (r + 1) / rows * h, x0 = c / cols * w, x1 = (c + 1) / cols * w;
-        const walk = (a, b, f) => { const n = Math.max(1, Math.round(Math.abs(b - a) / STEP)); for (let i = 0; i < n; i++) f(a + (b - a) * i / n); };
-        walk(x0, x1, x => p.push([x, H[r](x, s)]));
-        walk(y0, y1, y => p.push([V[c + 1](y), y]));
-        walk(x1, x0, x => p.push([x, H[r + 1](x)]));
-        walk(y1, y0, y => p.push([V[c](y, s), y]));
-        return `polygon(${p.map(q => q[0].toFixed(1) + 'px ' + q[1].toFixed(1) + 'px').join(',')})`;
-      };
-      const all = [];
+      const FLUSH = 1650, GONE = 3450, END = 5000, font = getComputedStyle(box).fontFamily;
+      return new Promise(done => {
+        let t0 = 0, turn = 0, last = 0;
+        function frame(now) {
+          t0 = t0 || now;
+          const t = now - t0, dt = Math.min(40, now - (last || now));
+          last = now;
+          c.clearRect(0, 0, w, h);
+          c.save();
+          c.globalAlpha = part(t, 0, 350) * (1 - part(t, 4450, 4900));
+          // 床のタイル
+          c.fillStyle = '#D6E1EC'; c.fillRect(0, Y0, w, h - Y0);
+          c.strokeStyle = '#C4D2E0'; c.lineWidth = 1; c.beginPath();
+          for (let x = 17; x < w; x += 34) { c.moveTo(x, Y0); c.lineTo(x, h); }
+          for (let y = Y0 + 17; y < h; y += 34) { c.moveTo(0, y); c.lineTo(w, y); }
+          c.stroke();
+          // 開いたふた、つなぎ目、便座、便器の内側
+          egg(59, 62, 72, Y + 3 * U); paint('rgba(18,41,74,.16)');
+          const lid = c.createLinearGradient(0, 73 * U, 0, 123 * U);
+          lid.addColorStop(0, '#E9EBEE'); lid.addColorStop(1, '#CFD4DA');
+          oval(62, 25, lid, '#A3AEBA', 1.2, 98 * U);
+          c.beginPath(); c.rect(X - 33 * U, 114 * U, 66 * U, 16 * U); paint('#E4E7EB', '#A3AEBA', 1);
+          const seat = c.createLinearGradient(X - 58 * U, 0, X + 58 * U, 0);
+          seat.addColorStop(0, '#E3E6EA'); seat.addColorStop(.22, '#FAFBFC'); seat.addColorStop(.78, '#FAFBFC'); seat.addColorStop(1, '#E3E6EA');
+          egg(58, 60, 68); paint(seat, '#A3AEBA', 1.3);
+          c.beginPath(); c.rect(X - 25 * U, 119 * U, 50 * U, 5 * U); paint('#F7F8FA', '#B4BDC7', 1);
+          egg(40, 47, 55); paint('#DDE2E7', '#B4BDC7', 1.2);
+          // 水:流すと渦を巻いて下がり、またたまる
+          const force = part(t, FLUSH, FLUSH + 500) * (1 - part(t, GONE - 150, GONE + 350));
+          const level = 1 - .8 * part(t, FLUSH + 700, GONE) + .8 * part(t, GONE + 250, GONE + 950);
+          turn -= dt * (.0008 + .013 * force);
+          const pool = () => egg(35 * level, 41 * level, 48 * level);
+          oval(11, 9, '#4F7E8C', '#7F9FAA', 1);
+          c.save();
+          pool(); c.clip();
+          const g = c.createRadialGradient(X, Y, 0, X, Y, 48 * U);
+          g.addColorStop(0, force > .05 ? `rgba(34,104,122,${(.55 + .4 * force).toFixed(2)})` : '#7CC9CC'); g.addColorStop(.35, '#9ADEDD'); g.addColorStop(1, '#C3F0EC');
+          c.fillStyle = g; c.fillRect(0, 0, w, h);
+          for (let k = 0; k < 7; k++) {
+            c.beginPath();
+            for (let s = 0; s <= 1.001; s += .05) { const q = (1 - s) * 52 * U, a = turn + k / 7 * 6.283 - s * (1 + 4.4 * force); c.lineTo(X + Math.cos(a) * q, Y + Math.sin(a) * q); }
+            c.strokeStyle = `rgba(255,255,255,${(.2 + .65 * force).toFixed(2)})`; c.lineWidth = (1 + 1.7 * force) * U; c.stroke();
+          }
+          c.restore();
+          pool(); paint('', 'rgba(255,255,255,.9)', 1.5);
+          // 札が落ちたときの波紋
+          for (const d of [900, 1040, 1180]) { const u = (t - d) / 620; if (u > 0 && u < 1) oval(14 + 20 * u, 18 + 24 * u, '', `rgba(255,255,255,${(.9 * (1 - u)).toFixed(2)})`, 2); }
+          // レバー:大凶なので「大」
+          const lx = w * .885, ly = Y - 6 * U, swing = part(t, FLUSH - 260, FLUSH - 60) * (1 - part(t, FLUSH + 700, FLUSH + 1000));
+          c.fillStyle = '#DCE5EE'; c.strokeStyle = '#A9B8C9'; c.lineWidth = 1.2;
+          c.beginPath(); c.arc(lx, ly, 13 * U, 0, 7); c.fill(); c.stroke();
+          c.save(); c.translate(lx, ly); c.rotate(-swing * 1.05);
+          c.beginPath(); c.roundRect ? c.roundRect(-30 * U, -5 * U, 34 * U, 10 * U, 5 * U) : c.rect(-30 * U, -5 * U, 34 * U, 10 * U);
+          c.fillStyle = '#8198B0'; c.fill(); c.strokeStyle = '#5F6D80'; c.stroke(); c.restore();
+          c.textAlign = 'center'; c.textBaseline = 'middle';
+          c.font = `600 ${15 * U}px ${font}`;
+          c.fillStyle = swing > .5 ? '#7C3A2E' : '#5F6D80'; c.fillText('大', lx, ly + 34 * U);
+          c.fillStyle = '#A9B8C9'; c.fillText('小', lx, ly - 34 * U);
+          // 音
+          const cry = (s, a, b, size) => { const u = (t - a) / (b - a); if (u <= 0 || u >= 1) return; c.save(); c.globalAlpha *= Math.min(1, u * 8, (1 - u) * 4); c.translate(w * .075 + Math.sin(t / 23) * 1.2, Y + Math.cos(t / 19) * 1.2); c.font = `700 ${size * U}px ${font}`; c.fillStyle = '#24507F'; [...s].forEach((m, n) => { const y = (n - (s.length - 1) / 2) * size * 1.02 * U; if (m === 'ー') { c.save(); c.translate(0, y); c.rotate(Math.PI / 2); c.fillText(m, 0, 0); c.restore(); } else c.fillText(m, m === 'ッ' || m === 'ャ' ? 3 * U : 0, y); }); c.restore(); };
+          cry('ジャーッ', FLUSH + 60, GONE - 120, 23);
+          cry('ゴボッ', GONE - 60, GONE + 620, 23);
+          c.restore();
+          // 札:縮んで便器へ落ち、渦に巻かれながら小さくなって消える
+          const fall = part(t, 100, 900), bob = Math.sin(t / 230) * 2 * fall, spin = clamp((t - FLUSH - 150) / (GONE - FLUSH - 200));
+          const pull = Math.pow(spin, 1.5), far = 13 * U * Math.sin(Math.min(1, spin * 3) * Math.PI / 2) * (1 - pull), ang = 1.2 - 21 * Math.pow(spin, 1.8);   // 北半球なので反時計回り
+          const px = X + Math.cos(ang) * far, py = Y + Math.sin(ang) * far + 4 * U * fall * (1 - pull) + bob * (1 - spin);
+          const size = (1 - (1 - 62 * U / w) * fall + (t < 900 ? .05 * Math.sin(fall * Math.PI) : 0)) * (1 - .94 * pull);
+          fly.style.transform = `translate(${(px - w / 2) * fall}px,${(py - h / 2) * fall}px) rotate(${-82 * fall + ang * 57.3 * Math.min(1, spin * 4) - 68 * Math.min(1, spin * 4)}deg) scale(${size})`;
+          fly.style.opacity = spin > .93 ? (1 - spin) / .07 : 1;
+          if (t < END) return requestAnimationFrame(frame);
+          all.remove();
+          done();
+        }
+        requestAnimationFrame(frame);
+      });
+    }
+
+    // 刀:振りかぶって斜めに斬る。しばらく何も起きず、遅れて札が真っ二つにずれ落ちる
+    async function slash(fly) {
+      const w = box.clientWidth, h = box.clientHeight, z = w / 300, TIME = 3100, CUT = 1080;
+      const t = ms => ms / TIME, opt = { duration: TIME, fill: 'both' };
+      const p0 = [w * .72, 0], p1 = [w * .23, h], len = Math.hypot(p1[0] - p0[0], h), ux = (p1[0] - p0[0]) / len, uy = h / len;
+      const all = document.createElement('div');
+      all.className = 'iai'; all.inert = true; all.setAttribute('aria-hidden', 'true');
+      const put = (c, html) => { const e = document.createElement('div'); e.className = c; e.innerHTML = html || ''; all.append(e); return e; };
       fly.remove();
-      for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
-        const e = document.createElement('div'), face = fly.cloneNode(true);
-        e.className = 'scrap'; e.inert = true; e.setAttribute('aria-hidden', 'true');
-        e.style.clipPath = shape(c, r, false);
-        face.style.clipPath = shape(c, r, true);
-        e.append(face);
-        box.append(e);
-        const L = c < cols / 2 ? -1 : 1, U = r < rows / 2 ? -1 : 1;
-        const cx = (c + .5) / cols * w, cy = (r + .5) / rows * h, spin = (Math.random() - .5) * 420, drift = L * (20 + Math.random() * 60) + (Math.random() - .5) * 50;
-        // 半分ごと、四半分ごと、切れ端ごとの動きを重ねる
-        const at = (a, b, dx, dy, s) => `translate(${w / 2}px,${h}px) rotate(${a}deg) translate(${-w / 2}px,${-h}px) translate(${w / 2 + L * w / 4}px,${h / 2}px) rotate(${b}deg) translate(${-w / 2 - L * w / 4}px,${-h / 2}px) translate(${dx}px,${dy}px) translate(${cx}px,${cy}px) rotate(${s}deg) translate(${-cx}px,${-cy}px)`;
-        all.push(e.animate([
-          { transform: at(0, 0, 0, 0, 0), opacity: 1, easing: 'cubic-bezier(.5,0,.3,1)' },
-          { transform: at(L * 6, 0, L * 9, 0, 0), offset: .2, opacity: 1, easing: 'cubic-bezier(.5,0,.3,1)' },
-          { transform: at(L * 7, L * U * -5, L * 14, U * 9, 0), offset: .38, opacity: 1, easing: 'ease-out' },
-          { transform: at(L * 7, L * U * -5, L * 18 + drift * .5, U * 12 - 16 - Math.random() * 26, spin * .3), offset: .56, opacity: 1, easing: 'cubic-bezier(.5,0,.9,.7)' },
-          { transform: at(L * 7, L * U * -5, L * 18 + drift * 1.4, 150 + Math.random() * 110, spin), opacity: 0 }
-        ], { duration: 1500 + Math.random() * 200, fill: 'forwards' }).finished.then(() => e.remove(), () => e.remove()));
-      }
-      await Promise.all(all);
+      // 二つに分けた札。上の半分は切り口に沿って滑り、下の半分は反対へ倒れる
+      const half = (shape, frames) => {
+        const e = put('half');
+        e.style.clipPath = `polygon(${shape.map(p => p.map(v => v.toFixed(1) + 'px').join(' ')).join(',')})`;
+        e.append(fly.cloneNode(true));
+        return e.animate(frames, opt);
+      };
+      const move = (x, y, a, ms, more) => ({ transform: `translate(${x}px,${y}px) rotate(${a}deg)`, offset: t(ms), opacity: 1, ...more });
+      const runs = [
+        half([[-2, -2], p0, p1, [-2, h + 2]], [
+          move(0, 0, 0, 0), move(0, 0, 0, 1720, { easing: 'cubic-bezier(.5,0,.7,.6)' }), move(ux * 34, uy * 34, 0, 2280, { easing: 'cubic-bezier(.5,0,.9,.6)' }),
+          { transform: `translate(${ux * 34 - 60}px,${h * .95}px) rotate(-24deg)`, opacity: 0, offset: t(2950) }, { transform: `translate(${ux * 34 - 60}px,${h * .95}px) rotate(-24deg)`, opacity: 0 }]),
+        half([p0, [w + 2, -2], [w + 2, h + 2], p1], [
+          move(0, 0, 0, 0), move(0, 0, 0, 1720, { easing: 'cubic-bezier(.4,0,.6,1)' }), move(5, 2, .8, 2280, { easing: 'cubic-bezier(.5,0,.9,.6)' }),
+          { transform: `translate(54px,${h * .8}px) rotate(20deg)`, opacity: 0, offset: t(3040) }, { transform: `translate(54px,${h * .8}px) rotate(20deg)`, opacity: 0 }])];
+      // 斬られるまでは、つなぎ目のない1枚を上に重ねておく
+      all.append(fly);
+      fly.style.animation = 'none';
+      runs.push(fly.animate([{ opacity: 1, offset: 0 }, { opacity: 1, offset: t(CUT + 70) }, { opacity: 0, offset: t(CUT + 71) }, { opacity: 0, offset: 1 }], opt));
+      // 太刀筋:一瞬だけ光る
+      const flash = put('gleam', `<svg width="1" height="1"><path d="M${p0[0] - ux * 40} ${-uy * 40}L${(p0[0] + p1[0]) / 2 + 5} ${h / 2 + 3}L${p1[0] + ux * 40} ${h + uy * 40}L${(p0[0] + p1[0]) / 2 - 5} ${h / 2 - 3}Z" fill="#fff"/></svg>`);
+      runs.push(flash.animate([{ opacity: 0, offset: 0 }, { opacity: 0, offset: t(CUT + 30) }, { opacity: 1, offset: t(CUT + 60) }, { opacity: 1, offset: t(CUT + 130) }, { opacity: 0, offset: t(CUT + 380) }, { opacity: 0, offset: 1 }], opt));
+      const wrap = [-11, -20, -29, -38].map(x => `<path d="M${x} -4.500L${x - 4.500} 0L${x} 4.500L${x + 4.500} 0Z"/>`).join('');
+      const katana = `<svg width="1" height="1"><g transform="scale(${z})"><path d="M0 -4.500C55 -9 110 -7 164 6L156 8.500C108 .5 55 -1.500 0 4Z" fill="#E6ECF2" stroke="#6F7F93" stroke-width="1"/><path d="M2 1.500C40 -2.500 60 -.5 80 -2.500S120 0 154 6.500" fill="none" stroke="#A9B8C9" stroke-width="1.200"/><path d="M-5 -5H-46Q-49 0 -46 5H-5Z" fill="#12294A" stroke="#0A1A30" stroke-width="1"/><g fill="#C9D4E0">${wrap}</g><rect x="-5" y="-10" width="5.500" height="20" rx="2.500" fill="#B08A3E" stroke="#6B5220" stroke-width=".9"/></g></svg>`;
+      // [時刻, 柄の位置 x, y, 向き]
+      // 右に余白があれば刃を右上へ、なければ真上へ構える
+      const lift = document.documentElement.clientWidth - box.getBoundingClientRect().right > 120 ? -40 : -84;
+      const PATH = [[0, .95, .4, lift - 16], [320, .93, .34, lift - 22], [820, .95, .28, lift], [CUT, .96, .26, lift + 4], [CUT + 45, .84, .3, -120], [CUT + 90, .6, .62, -200], [CUT + 140, .42, .9, -238], [CUT + 420, .4, .93, -244], [CUT + 640, .38, .97, -244]];
+      [3, 2, 1, 0].forEach(k => {   // k>0 は残像
+        const e = put('katana', katana), lag = k * 13;
+        const show = ms => k ? (ms >= CUT && ms <= CUT + 140 ? .22 : 0) : ms === 0 || ms === CUT + 640 ? 0 : 1;
+        const at = m => `translate(${m[1] * w}px,${m[2] * h}px) rotate(${m[3]}deg)`;
+        runs.push(e.animate([...PATH.map(m => ({ transform: at(m), opacity: show(m[0]), offset: m[0] ? t(m[0] + lag) : 0, easing: m[0] < CUT ? 'ease-in-out' : 'linear' })), { transform: at(PATH.at(-1)), opacity: 0, offset: 1 }], opt));
+      });
+      // 振りかぶったとき、刃先へ光が走る
+      const star = put('glint', '<svg width="36" height="36" viewBox="-18 -18 36 36"><path d="M0 -17Q1 -1 17 0Q1 1 0 17Q-1 1 -17 0Q-1 -1 0 -17Z" fill="#fff" stroke="#8FB2DA" stroke-width=".8"/></svg>');
+      const on = d => `translate(${.95 * w + Math.cos(lift * Math.PI / 180) * d * z - 18}px,${.28 * h + Math.sin(lift * Math.PI / 180) * d * z - 18}px)`;
+      runs.push(star.animate([{ opacity: 0, transform: on(20) + ' scale(.3)', offset: 0 }, { opacity: 0, transform: on(20) + ' scale(.3)', offset: t(620) }, { opacity: 1, transform: on(80) + ' scale(1)', offset: t(790) }, { opacity: 0, transform: on(140) + ' scale(.4) rotate(90deg)', offset: t(960) }, { opacity: 0, transform: on(140), offset: 1 }], opt));
+      box.append(all);
+      box.animate({ translate: ['0 0', '-4px 3px', '3px -2px', '0 0'] }, { duration: 160, delay: CUT + 70 });
+      await Promise.all(runs.map(a => a.finished)).catch(() => {});
+      all.remove();
     }
 
     // 負けの札を、選んだ方法で始末して、もう一度勝負する
@@ -1641,7 +1758,12 @@ document.querySelectorAll('.delta .draw').forEach(p => {
       const fly = end.cloneNode(true);
       btn.inert = true;
       losses++;
-      const ready = start(easy() ? 'わかりました。手加減します。' : WAYS[way][1], WAYS[way][2]);
+      const ready = start(easy() && way !== 'flow' ? 'わかりました。手加減します。' : WAYS[way][1], WAYS[way][2]);
+      if (way === 'flow') {   // 水に流してくれた人には、すぐ手加減する
+        losses = Math.max(losses, SOFT);
+        if (!calm()) wait(2500).then(() => { big.textContent = '「そちらの水でしたか。」'; });
+        wait(calm() ? 900 : 4550).then(() => { big.textContent = '「でも、手加減します。」'; });
+      }
       if (!calm()) {
         fly.style.animation = 'none';
         fly.inert = true;
@@ -1656,7 +1778,8 @@ document.querySelectorAll('.delta .draw').forEach(p => {
         }
         else if (way === 'shred') await shred(fly);
         else if (way === 'golf') await golf(fly);
-        else await rip(fly, 7, 4);
+        else if (way === 'flow') await flow(fly);
+        else await slash(fly);
         fly.remove();
         wait(last ? 1500 : 0).then(() => { box.style.overflow = ''; });   // 火の粉が消えるまでは切り取らない
       }
@@ -1758,7 +1881,7 @@ document.querySelectorAll('.delta .draw').forEach(p => {
       const p = (c, t) => { const e = document.createElement('p'); e.className = c; e.textContent = t; return e; };
       const ways = document.createElement('div');
       ways.className = 'ways';
-      ways.append(...Object.entries(WAYS).map(([way, [label]]) => button(label, e => rematch(way, e.detail === 0), '', `札を${label === '細断' ? '細断する' : label}。もう一度勝負する`)));
+      ways.append(...Object.entries(WAYS).map(([way, [label]]) => button(label, e => rematch(way, e.detail === 0), '', `札を${({ shred: '細断する', flow: '水に流す' })[way] || label}。もう一度勝負する`)));
       end.replaceChildren(p('c', `${round}回目の勝負で決着`), p('r', '大凶'), p('w', '大凶は、ちょっと得意げです。'), p('no', '納得できません！！'), ways);
       end.className = 'end on lose';
       // 再戦しない人は、ボタン以外に触れれば布に戻れる
