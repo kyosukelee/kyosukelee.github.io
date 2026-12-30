@@ -214,6 +214,7 @@ footer .wrap{display:flex;justify-content:space-between;padding-top:28px;padding
 .duel .again{margin-top:10px;background:#F7F9FC;color:var(--navy)}
 @keyframes duel-open{from{clip-path:inset(50%)}}
 .duel.on{display:grid}.duel .shred,.duel .part,.duel .strip{position:absolute;inset:0;pointer-events:none}.duel .shred,.duel .golf{z-index:3}
+.duel .archery{position:absolute;inset:0;z-index:3;pointer-events:none}.duel .bow,.duel .arrow{position:absolute;left:0;top:0;overflow:visible}
 .duel .golf{position:absolute;inset:0;pointer-events:none}.duel .golf>*{position:absolute}.duel .golf svg{display:block}
 .duel .paper,.duel .crease{position:absolute;inset:0}.duel .crease{z-index:3}.duel .ball svg{width:100%;height:100%}
 .duel .swing{width:0;height:0}.duel .swing>*{position:absolute;left:-40px}.duel .swing svg{overflow:visible}.duel .club{transform-origin:40px 6px}
@@ -1333,7 +1334,7 @@ document.querySelectorAll('.delta .draw').forEach(p => {
       rip: ['破く', '受けて立ちます。', 1900],
       shred: ['細断', 'お仕事は、大丈夫ですか。', 4300],
       golf: ['打つ', 'ここ、室内です。', 5300],
-      fire: ['燃やす', '火の用心で、お願いします。', 4000]
+      fire: ['燃やす', '火の用心で、お願いします。', 6100]
     };
     const SOFT = 4;    // 続けて4回目の再戦からは手加減して、ありえない数を言う
     let losses = 0;    // 続けて再戦した回数
@@ -1536,6 +1537,63 @@ document.querySelectorAll('.delta .draw').forEach(p => {
       all.remove();
     }
 
+    // 火矢:左下から弓を引き絞り、「大凶」の字に射る。刺さった場所を返す
+    function shoot(fly) {
+      const w = box.clientWidth, h = box.clientHeight, z = w / 285;
+      const word = fly.querySelector('.r').getBoundingClientRect(), at = box.getBoundingClientRect();
+      const tx = word.left - at.left + word.width * .52, ty = word.top - at.top + word.height * .55;
+      const bx = w * .1, by = h * 1.03, a = Math.atan2(ty - by, tx - bx), deg = a * 180 / Math.PI, LEN = 66;
+      const all = document.createElement('div');
+      all.className = 'archery'; all.inert = true; all.setAttribute('aria-hidden', 'true');
+      const flame = '<g class="flame"><path d="M0 7C-9 6 -10 -4 -5 -11C-4 -7 -2 -7 -2 -10C-3 -17 1 -22 4 -26C3 -19 10 -14 9 -4C9 3 6 7 0 7Z" fill="#F26A1B"/><path d="M1 6C-5 5 -5 -1 -2 -6C-1 -3 1 -4 1 -8C5 -5 6 -1 5 2C4 5 3 6 1 6Z" fill="#FFD98A"/></g>';
+      all.innerHTML = `<svg class="bow" width="1" height="1"><g transform="translate(${bx} ${by}) rotate(${deg}) scale(${z})"><path class="limb" fill="none" stroke="#5A271E" stroke-width="5" stroke-linecap="round"/><path class="limb2" fill="none" stroke="#C9A06A" stroke-width="1.600" stroke-linecap="round"/><path class="string" fill="none" stroke="#6F7F93" stroke-width="1.300"/><path d="M8.500 -8V8" stroke="#F1EDE2" stroke-width="6.500" stroke-linecap="round"/></g></svg>
+        <svg class="arrow" width="1" height="1"><g class="shaft"><path d="M${-LEN} 0H0" stroke="#C9A06A" stroke-width="2.600" stroke-linecap="round"/><path d="M${-LEN + 1} 0L${-LEN - 6} -6H${-LEN + 9}L${-LEN + 15} 0L${-LEN + 9} 6H${-LEN - 6}Z" fill="#F7F9FC" stroke="#8198B0" stroke-width=".9"/><path d="M-1 -4.500L11 0L-1 4.500Z" fill="#8198B0"/><rect x="-13" y="-4.500" width="12" height="9" rx="3" fill="#6B2A1C"/><g transform="translate(-7 0) rotate(${-deg})">${flame}</g></g></svg>`;
+      box.append(all);
+      const bow = all.querySelector('.bow'), arrow = all.querySelector('.arrow'), shaft = all.querySelector('.shaft'), fire = all.querySelector('.flame');
+      const put = (x, y, turn) => shaft.setAttribute('transform', `translate(${x} ${y}) rotate(${deg + turn}) scale(${z})`);
+      const APPEAR = 280, PULL = 950, LOOSE = 1330, HIT = 1470, END = 2050;
+      return new Promise(done => {
+        let t0 = 0, stuck = false;
+        function frame(now) {
+          t0 = t0 || now;
+          const t = now - t0;
+          // p:引き具合(0〜1)。放したあとは弦がふるえる
+          const u = Math.min(1, Math.max(0, (t - APPEAR) / (PULL - APPEAR))), shake = t > PULL && t < LOOSE ? Math.sin(t / 11) * .9 : 0;
+          const p = t < LOOSE ? 1 - Math.pow(1 - u, 2.4) : .28 * Math.cos((t - LOOSE) / 14) * Math.exp(-(t - LOOSE) / 90);
+          const nock = -8 - 34 * p, tip = -8 - 9 * Math.max(0, p);
+          const limb = `M${tip} -50Q${17 - 2 * p} -28 9 0Q${17 - 2 * p} 28 ${tip} 50`;
+          all.querySelector('.limb').setAttribute('d', limb);
+          all.querySelector('.limb2').setAttribute('d', limb);
+          all.querySelector('.string').setAttribute('d', `M${tip} -50L${nock} 0L${tip} 50`);
+          bow.style.opacity = t < APPEAR ? t / APPEAR : t > HIT + 120 ? Math.max(0, 1 - (t - HIT - 120) / 260) : 1;
+          bow.style.transform = t < APPEAR ? `translateY(${(1 - t / APPEAR) * 16}px)` : `translate(${shake * .4}px,${shake * .4}px)`;
+          arrow.style.opacity = Math.min(1, t / APPEAR);
+          if (t < LOOSE) {
+            const d = (nock + LEN) * z;
+            put(bx + Math.cos(a) * d + shake, by + Math.sin(a) * d + (t < APPEAR ? (1 - t / APPEAR) * 16 : 0), shake * .3);
+          } else if (t < HIT) {
+            const v = (t - LOOSE) / (HIT - LOOSE), d = (LEN - 42) * z, x = bx + Math.cos(a) * d, y = by + Math.sin(a) * d;
+            put(x + (tx - x) * v, y + (ty - y) * v, 0);
+          } else {
+            if (!stuck) {   // 刺さった矢は札の一部になり、札と一緒に燃える
+              stuck = true;
+              fly.append(arrow);
+              fly.animate({ translate: ['0 0', '7px -6px', '-5px 4px', '3px -2px', '0 0'], rotate: ['0deg', '1.6deg', '-1.2deg', '.5deg', '0deg'] }, { duration: 340 });
+            }
+            const s = t - HIT;
+            put(tx, ty, 7 * Math.sin(s / 17) * Math.exp(-s / 130));
+          }
+          // 炎は常に上へ。刺さると大きくなる
+          const grow = t < HIT ? .8 : .8 + 1.5 * Math.min(1, (t - HIT) / (END - HIT));
+          fire.setAttribute('transform', `scale(${(grow * (1 + .1 * Math.sin(t / 37))).toFixed(3)} ${(grow * (1 + .16 * Math.sin(t / 29 + 1))).toFixed(3)}) skewX(${(6 * Math.sin(t / 53)).toFixed(1)})`);
+          if (t < END) return requestAnimationFrame(frame);
+          all.remove();
+          done({ x: tx, y: ty });
+        }
+        requestAnimationFrame(frame);
+      });
+    }
+
     // 札を cols × rows に破く:まず左右に裂け、次に上下に裂け、ちぎれて舞い落ちる
     async function rip(fly, cols, rows) {
       const w = box.clientWidth, h = box.clientHeight, STEP = 7;
@@ -1579,7 +1637,7 @@ document.querySelectorAll('.delta .draw').forEach(p => {
     }
 
     // 負けの札を、選んだ方法で始末して、もう一度勝負する
-    async function rematch(way, from, byKey) {
+    async function rematch(way, byKey) {
       const fly = end.cloneNode(true);
       btn.inert = true;
       losses++;
@@ -1592,7 +1650,10 @@ document.querySelectorAll('.delta .draw').forEach(p => {
         box.style.overflow = 'visible';
         [...els.me, ...els.cpu].forEach((e, i) => e.animate({ translate: ['0 0', `${rnd(8) - 4}px -${14 + rnd(12)}px`, '0 0', '0 -4px', '0 0'], rotate: ['0deg', `${rnd(24) - 12}deg`, '0deg', '0deg', '0deg'] }, { duration: 620, delay: 130 + i * 25, easing: 'ease-out' }));
         const last = way === 'fire';
-        if (last) await burn(from.x, from.y, box.clientWidth, box.clientHeight, fly, 1.9);
+        if (last) {
+          const hit = await shoot(fly);
+          await burn(hit.x, hit.y, box.clientWidth, box.clientHeight, fly, 1.9);
+        }
         else if (way === 'shred') await shred(fly);
         else if (way === 'golf') await golf(fly);
         else await rip(fly, 7, 4);
@@ -1697,10 +1758,7 @@ document.querySelectorAll('.delta .draw').forEach(p => {
       const p = (c, t) => { const e = document.createElement('p'); e.className = c; e.textContent = t; return e; };
       const ways = document.createElement('div');
       ways.className = 'ways';
-      ways.append(...Object.entries(WAYS).map(([way, [label]]) => button(label, e => {
-        const b = e.currentTarget.getBoundingClientRect(), k = box.getBoundingClientRect();
-        rematch(way, { x: b.left - k.left + b.width / 2, y: b.top - k.top + b.height / 2 }, e.detail === 0);
-      }, '', `札を${label === '細断' ? '細断する' : label}。もう一度勝負する`)));
+      ways.append(...Object.entries(WAYS).map(([way, [label]]) => button(label, e => rematch(way, e.detail === 0), '', `札を${label === '細断' ? '細断する' : label}。もう一度勝負する`)));
       end.replaceChildren(p('c', `${round}回目の勝負で決着`), p('r', '大凶'), p('w', '大凶は、ちょっと得意げです。'), p('no', '納得できません！！'), ways);
       end.className = 'end on lose';
       // 再戦しない人は、ボタン以外に触れれば布に戻れる
