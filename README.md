@@ -9,7 +9,7 @@
 
 | 名前 | 内容 | リポジトリ |
 | --- | --- | --- |
-| バックオフィスAIエージェント | 一人法人の請求書処理、外注先との契約・支払い、月次締めを、複数のAIと代表の承認で進める(開発中) | [backoffice-agents](https://github.com/kyosukelee/backoffice-agents) |
+| バックオフィスAIエージェント | 一人法人の請求書処理、外注先との契約・支払い、月次締め、決算整理を、複数のAIと代表の承認で進める(開発中) | [backoffice-agents](https://github.com/kyosukelee/backoffice-agents) |
 | Walking Tour Guide Support | 徒歩ツアーのガイドを、イヤホンへの短い音声で支える(開発中) | [walking_tour_guide_support](https://github.com/kyosukelee/walking_tour_guide_support) |
 | 業務棚卸し | 業務にかかる時間を洗い出し、改善の順番を決める | [as-is-analysis](https://github.com/kyosukelee/as-is-analysis) |
 | 観光手配案件管理 | 旅行の手配を1件ずつ追い、期限の見落としを防ぐ | [tour-ops](https://github.com/kyosukelee/tour-ops) |
