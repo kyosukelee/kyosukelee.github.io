@@ -1,0 +1,462 @@
+{
+  "plan_id": "S2P-2026-12-04-fc75eeec",
+  "scenario": "scenario2_payment",
+  "processing_date": "2026-12-04",
+  "source_fingerprint": "fc75eeecdd1d0579808b86b07e2653bbaad150f6e1053c6aed0b43c4e35bc9cf",
+  "items": [
+    {
+      "invoice_key": "OUT-01",
+      "file": "OUT-01_見本デザイン事務所_請求書.pdf",
+      "vendor_id": "F001",
+      "decision": "post",
+      "extraction": {
+        "vendor_name": "見本デザイン事務所",
+        "invoice_no": "MD-2026-011",
+        "issue_date": "2026-11-30",
+        "due_date": "2026-12-31",
+        "period": "2026年11月分",
+        "registration_number": "T8200000000001",
+        "bank_account": {
+          "bank": "サンプル銀行",
+          "branch": "東町支店",
+          "account_type": "普通",
+          "number": "0000011",
+          "holder": "ミホン ジロウ"
+        },
+        "lines": [
+          {
+            "item": "会社案内パンフレット デザイン一式",
+            "qty": 1,
+            "unit": "式",
+            "unit_price": 200000,
+            "amount": 200000,
+            "tax_rate": 10
+          }
+        ],
+        "tax_breakdown": [
+          {
+            "tax_rate": 10,
+            "base": 200000,
+            "tax": 20000
+          }
+        ],
+        "total_incl_tax": 220000,
+        "withholding_tax": 20420,
+        "net_amount": 199580
+      },
+      "flags": [
+        {
+          "type": "related_party",
+          "severity": "中",
+          "message": "代表との取引です（代表の弟）。取引条件が妥当かを、代表の判断として記録してください。",
+          "detail": {
+            "relation": "代表の弟"
+          }
+        }
+      ],
+      "actions": [
+        {
+          "type": "post_journal",
+          "payload": {
+            "date": "2026-11-30",
+            "description": "見本デザイン事務所 MD-2026-011 会社案内パンフレット（A4・8ページ）のデザイン",
+            "lines": [
+              {
+                "side": "debit",
+                "account": "外注費",
+                "amount": 200000,
+                "tax_category": "課税仕入10%",
+                "note": null
+              },
+              {
+                "side": "debit",
+                "account": "仮払消費税等",
+                "amount": 20000,
+                "tax_category": null,
+                "note": null
+              },
+              {
+                "side": "credit",
+                "account": "預り金（源泉所得税）",
+                "amount": 20420,
+                "tax_category": null,
+                "note": "デザインの報酬。税抜200,000円から計算"
+              },
+              {
+                "side": "credit",
+                "account": "未払金",
+                "amount": 199580,
+                "tax_category": null,
+                "note": null
+              }
+            ]
+          },
+          "reversible": true
+        },
+        {
+          "type": "schedule_payment",
+          "payload": {
+            "date": "2026-12-30",
+            "amount": 199580,
+            "vendor": "見本デザイン事務所",
+            "note": "支払期限12月31日は金融機関の休業日のため前営業日",
+            "account": {
+              "bank": "サンプル銀行",
+              "branch": "東町支店",
+              "account_type": "普通",
+              "number": "0000011",
+              "holder": "ミホン ジロウ"
+            }
+          },
+          "reversible": true
+        },
+        {
+          "type": "record_withholding",
+          "payload": {
+            "vendor": "見本デザイン事務所",
+            "category": "デザインの報酬（所得税法204条1項1号）",
+            "base": 200000,
+            "amount": 20420,
+            "paid_on": "2026-12-30",
+            "deadline": "2027-01-12"
+          },
+          "reversible": true
+        }
+      ],
+      "rationale": "発注・振込先・源泉徴収・金額に問題がないため、仕訳と支払予定を登録します。"
+    },
+    {
+      "invoice_key": "OUT-02",
+      "file": "OUT-02_架空ゆかり_請求書.pdf",
+      "vendor_id": "F002",
+      "decision": "post",
+      "extraction": {
+        "vendor_name": "架空 ゆかり",
+        "invoice_no": "K-1130",
+        "issue_date": "2026-11-30",
+        "due_date": null,
+        "period": null,
+        "registration_number": null,
+        "bank_account": {
+          "bank": "サンプル銀行",
+          "branch": "西町支店",
+          "account_type": "普通",
+          "number": "0000012",
+          "holder": "カクウ ユカリ"
+        },
+        "lines": [
+          {
+            "item": "記事原稿（各3,000字程度）",
+            "qty": 5,
+            "unit": "本",
+            "unit_price": 30000,
+            "amount": 150000,
+            "tax_rate": 10
+          }
+        ],
+        "tax_breakdown": [
+          {
+            "tax_rate": 10,
+            "base": 150000,
+            "tax": 15000
+          }
+        ],
+        "total_incl_tax": 165000,
+        "withholding_tax": 15315,
+        "net_amount": 149685
+      },
+      "flags": [
+        {
+          "type": "no_registration_number",
+          "severity": "中",
+          "message": "登録番号の記載がありません。経過措置での処理になります。",
+          "detail": {}
+        },
+        {
+          "type": "missing_payment_due_date",
+          "severity": "中",
+          "message": "請求書に支払期限がありません。発注書に書いた12月30日に支払います。",
+          "detail": {
+            "payment_due": "2026-12-30"
+          }
+        }
+      ],
+      "actions": [
+        {
+          "type": "post_journal",
+          "payload": {
+            "date": "2026-11-30",
+            "description": "架空 ゆかり K-1130 自社サイト向け記事の原稿作成（各3,000字程度）",
+            "lines": [
+              {
+                "side": "debit",
+                "account": "外注費",
+                "amount": 154500,
+                "tax_category": "課税仕入10%（経過措置70%）",
+                "note": null
+              },
+              {
+                "side": "debit",
+                "account": "仮払消費税等",
+                "amount": 10500,
+                "tax_category": null,
+                "note": "適格請求書ではないため、消費税相当額15,000円の70%だけを控除"
+              },
+              {
+                "side": "credit",
+                "account": "預り金（源泉所得税）",
+                "amount": 15315,
+                "tax_category": null,
+                "note": "原稿の報酬。税抜150,000円から計算"
+              },
+              {
+                "side": "credit",
+                "account": "未払金",
+                "amount": 149685,
+                "tax_category": null,
+                "note": null
+              }
+            ]
+          },
+          "reversible": true
+        },
+        {
+          "type": "schedule_payment",
+          "payload": {
+            "date": "2026-12-30",
+            "amount": 149685,
+            "vendor": "架空 ゆかり",
+            "note": null,
+            "account": {
+              "bank": "サンプル銀行",
+              "branch": "西町支店",
+              "account_type": "普通",
+              "number": "0000012",
+              "holder": "カクウ ユカリ"
+            }
+          },
+          "reversible": true
+        },
+        {
+          "type": "record_withholding",
+          "payload": {
+            "vendor": "架空 ゆかり",
+            "category": "原稿の報酬（所得税法204条1項1号）",
+            "base": 150000,
+            "amount": 15315,
+            "paid_on": "2026-12-30",
+            "deadline": "2027-01-12"
+          },
+          "reversible": true
+        }
+      ],
+      "rationale": "発注・振込先・源泉徴収・金額に問題がないため、仕訳と支払予定を登録します。"
+    },
+    {
+      "invoice_key": "OUT-03",
+      "file": "OUT-03_例示健_請求書.pdf",
+      "vendor_id": "F003",
+      "decision": "post",
+      "extraction": {
+        "vendor_name": "例示 健",
+        "invoice_no": "RK-202611",
+        "issue_date": "2026-11-30",
+        "due_date": "2026-12-31",
+        "period": "2026年11月分",
+        "registration_number": "T6200000000003",
+        "bank_account": {
+          "bank": "サンプル信用金庫",
+          "branch": "北町支店",
+          "account_type": "普通",
+          "number": "0000013",
+          "holder": "レイジ ケン"
+        },
+        "lines": [
+          {
+            "item": "社内ツール保守 2026年11月分",
+            "qty": 1,
+            "unit": "月",
+            "unit_price": 100000,
+            "amount": 100000,
+            "tax_rate": 10
+          }
+        ],
+        "tax_breakdown": [
+          {
+            "tax_rate": 10,
+            "base": 100000,
+            "tax": 10000
+          }
+        ],
+        "total_incl_tax": 110000,
+        "withholding_tax": null,
+        "net_amount": 110000
+      },
+      "flags": [],
+      "actions": [
+        {
+          "type": "post_journal",
+          "payload": {
+            "date": "2026-11-30",
+            "description": "例示 健 RK-202611 社内ツールの保守（2026年11月分）",
+            "lines": [
+              {
+                "side": "debit",
+                "account": "外注費",
+                "amount": 100000,
+                "tax_category": "課税仕入10%",
+                "note": null
+              },
+              {
+                "side": "debit",
+                "account": "仮払消費税等",
+                "amount": 10000,
+                "tax_category": null,
+                "note": null
+              },
+              {
+                "side": "credit",
+                "account": "未払金",
+                "amount": 110000,
+                "tax_category": null,
+                "note": null
+              }
+            ]
+          },
+          "reversible": true
+        },
+        {
+          "type": "schedule_payment",
+          "payload": {
+            "date": "2026-12-30",
+            "amount": 110000,
+            "vendor": "例示 健",
+            "note": "支払期限12月31日は金融機関の休業日のため前営業日",
+            "account": {
+              "bank": "サンプル信用金庫",
+              "branch": "北町支店",
+              "account_type": "普通",
+              "number": "0000013",
+              "holder": "レイジ ケン"
+            }
+          },
+          "reversible": true
+        }
+      ],
+      "rationale": "発注・振込先・源泉徴収・金額に問題がないため、仕訳と支払予定を登録します。"
+    },
+    {
+      "invoice_key": "OUT-04",
+      "file": "OUT-04_サンプル制作合同会社_請求書.pdf",
+      "vendor_id": "F004",
+      "decision": "post",
+      "extraction": {
+        "vendor_name": "サンプル制作合同会社",
+        "invoice_no": "SS-261130-01",
+        "issue_date": "2026-11-30",
+        "due_date": "2026-12-31",
+        "period": null,
+        "registration_number": "T5200000000004",
+        "bank_account": {
+          "bank": "サンプル銀行",
+          "branch": "南町支店",
+          "account_type": "普通",
+          "number": "0000014",
+          "holder": "サンプルセイサク"
+        },
+        "lines": [
+          {
+            "item": "会社紹介動画 編集一式",
+            "qty": 1,
+            "unit": "式",
+            "unit_price": 300000,
+            "amount": 300000,
+            "tax_rate": 10
+          }
+        ],
+        "tax_breakdown": [
+          {
+            "tax_rate": 10,
+            "base": 300000,
+            "tax": 30000
+          }
+        ],
+        "total_incl_tax": 330000,
+        "withholding_tax": null,
+        "net_amount": 330000
+      },
+      "flags": [],
+      "actions": [
+        {
+          "type": "post_journal",
+          "payload": {
+            "date": "2026-11-30",
+            "description": "サンプル制作合同会社 SS-261130-01 会社紹介動画（3分）の編集",
+            "lines": [
+              {
+                "side": "debit",
+                "account": "外注費",
+                "amount": 300000,
+                "tax_category": "課税仕入10%",
+                "note": null
+              },
+              {
+                "side": "debit",
+                "account": "仮払消費税等",
+                "amount": 30000,
+                "tax_category": null,
+                "note": null
+              },
+              {
+                "side": "credit",
+                "account": "未払金",
+                "amount": 330000,
+                "tax_category": null,
+                "note": null
+              }
+            ]
+          },
+          "reversible": true
+        },
+        {
+          "type": "schedule_payment",
+          "payload": {
+            "date": "2026-12-30",
+            "amount": 330000,
+            "vendor": "サンプル制作合同会社",
+            "note": "支払期限12月31日は金融機関の休業日のため前営業日",
+            "account": {
+              "bank": "サンプル銀行",
+              "branch": "南町支店",
+              "account_type": "普通",
+              "number": "0000014",
+              "holder": "サンプルセイサク（ド"
+            }
+          },
+          "reversible": true
+        }
+      ],
+      "rationale": "発注・振込先・源泉徴収・金額に問題がないため、仕訳と支払予定を登録します。"
+    }
+  ],
+  "events": [
+    "[司令塔] 外注先の請求書4件を受け付け、読み取り→法務→経理→総務の順に割り振り",
+    "[書類読み取り] 4件を読み取り、差引額まで検算",
+    "[法務] 発注の内容・振込先の口座・登録番号・二重送付を照合し、保留0件",
+    "[経理] 仕訳候補を4件作成。源泉徴収は2件、合計35,735円",
+    "[総務] 支払予定4件と、源泉所得税の納付期限（2027-01-12）を用意",
+    "[司令塔] 実行計画 S2P-2026-12-04-fc75eeec をまとめた（登録4件・保留0件・見送り0件）",
+    "[審査] 請求書から独立に見立てを出して計画と照合：一次確認済み"
+  ],
+  "review": {
+    "verdict": "一次確認済み",
+    "findings": [
+      {
+        "invoice_key": "OUT-01",
+        "severity": "中",
+        "message": "代表との取引です。取引条件の妥当性を代表の判断として記録してください。"
+      }
+    ],
+    "reviewer_model": "au.anthropic.claude-sonnet-4-6"
+  }
+}
